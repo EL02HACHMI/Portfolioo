@@ -2,86 +2,70 @@ import React, { useState } from 'react';
 import styled from 'styled-components';
 import { FaArrowAltCircleRight } from "react-icons/fa";
 // #0A0F27  #001952  #043775  #12769E #FCF6F3
+import { useTheme } from '../common/ThemeContext';
 
 const Container = styled.div`
-background-color: #0A0F27;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  margin: 0;
-  padding: 0;
+  background-color: ${({ theme }) => (theme === 'light' ? '#FCF6F3' : '#0A0F27')};
+  color: ${({ theme }) => (theme === 'light' ? '#0A0F27' : '#FCF6F3')};
+width: 100%;
   height: 100vh;
-  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  font-family: 'Rubik';
 `;
 
-const Title = styled.h2`
-  position: relative;
-  right:35%;
-  text-decoration: underline;
-  color: #FCF6F3;
+const Title = styled.h1`
+  font-size: 2rem;
+  margin: 20px 0;
+
 `;
 
 const Item = styled.div`
-  width: 90%;
-  height: auto;
-  display: flex;
-  flex-direction: column;
+  background-color: ${({ theme }) => (theme === 'light' ? '#FCF6F3' : '#0A0F27')};
+  color: ${({ theme }) => (theme === 'light' ? '#0A0F27' : '#FCF6F3')};
   padding: 10px;
   margin: 10px 0;
-  background-color: #12769E;
-  color: #FCF6F3;
-  position: relative;
+  border-radius: 5px;
+  width: 80%;
   cursor: pointer;
-  &:hover {
-    background-color: #FCF6F3;
-    color: #0A0F27;
-  }
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-color: ${({ theme }) => (theme === 'light' ? '#0A0F27' : '#FCF6F3')};
+    border: 2px solid;
 `;
 
 const Degree = styled.div`
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  width: 100%;
+  width: 100%; 
+  font-weight: 500;
 `;
 
 const Titre = styled.h3`
-  margin: 0;
+  font-size: 1.2rem;
 `;
 
 const Arrow = styled.div`
-  display: none;
-  ${Item}:hover & {
-    display: block;
-  }
-  
+  font-size: 1.5rem;
 `;
 
 const Institution = styled.p`
-  display: none;
-  ${Item}:hover & {
-    display: block;
-  }
+  font-size: 1.2rem;
 `;
 
-const Year = styled.span`
-  display: none;
-  ${Item}:hover & {
-    display: block;
-  }
+const Year = styled.p`
+  font-size: 1rem;
 `;
 
 const Flag = styled.div`
-  margin-right: 10px;
+  margin-top: 10px;
 `;
 
-const Education = () => {
-  const [expanded, setExpanded] = useState(null);
 
-  const handleItemClick = (index) => {
-    setExpanded(expanded === index ? null : index);
-  };
 
   const educationData = [
     {
@@ -197,50 +181,39 @@ const Education = () => {
             d="M320 191.3l34.3 50.6-20.8-61.2 55.7-39.8-68.8-.6-11-61.7-11 61.6-68.8.7 55.7 39.8-20.8 61.2z"
           />
         </svg>
-      ),},
-    {
-      degree: "Baccalauréat en Sciences Physiques",
-      institution: "Lycée Hammane El Fatwaki",
-      year: "2018-2019",
-      flag: (
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 640 480"
-          width="20"
-          height="15"
-        >
-          <path fill="#c1272d" d="M0 0h640v480H0z" />
-          <path
-            fill="#0f7a41"
-            d="M320 191.3l34.3 50.6-20.8-61.2 55.7-39.8-68.8-.6-11-61.7-11 61.6-68.8.7 55.7 39.8-20.8 61.2z"
-          />
-        </svg>
-      )
-      ,}
+      ),}
   ];
 
-  return (
-    <Container>
-      <Title>Education</Title>
-      {educationData.map((item, index) => (
-        <Item key={index} onClick={() => handleItemClick(index)}>
-          <Degree>
-            <Titre>{item.degree}</Titre>
-            <Arrow>
-              <FaArrowAltCircleRight />
-            </Arrow>
-          </Degree>
-          {expanded === index && (
-            <>
-              <Institution>{item.institution}</Institution>
-              <Year>{item.year}</Year>
-            </>
-          )}
-           <Flag>{item.flag}</Flag>
-        </Item>
-      ))}
-    </Container>
-  );
-};
-
-export default Education;
+  const Education = () => {
+    const { theme } = useTheme();
+    const [expanded, setExpanded] = useState(null);
+  
+    const handleItemClick = (index) => {
+      setExpanded(expanded === index ? null : index);
+    };
+  
+    return (
+      <Container theme={theme}>
+        <Title>Education</Title>
+        {educationData.map((item, index) => (
+          <Item key={index} onClick={() => handleItemClick(index)} theme={theme}>
+            <Degree>
+              <Titre>{item.degree}</Titre>
+              <Arrow>
+                <FaArrowAltCircleRight />
+              </Arrow>
+            </Degree>
+            {expanded === index && (
+              <>
+                <Institution>{item.institution}</Institution>
+                <Year>{item.year}</Year>
+                <Flag>{item.flag}</Flag>
+              </>
+            )}
+          </Item>
+        ))}
+      </Container>
+    );
+  };
+  
+  export default Education;

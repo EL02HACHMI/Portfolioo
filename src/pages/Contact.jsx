@@ -1,23 +1,25 @@
 import React, { useState } from 'react';
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 import emailjs from 'emailjs-com'; // Ensure to install EmailJS with `npm install emailjs-com`
+import { useTheme } from '../common/ThemeContext';
+
+
 
 // Styled Components
 const Container = styled.div`
-  height: 100%;
-  width: 100%;
+  height: 100vh;
+  padding: 20px;
+  background-color: ${({ theme }) => (theme === 'light' ? '#FCF6F3' : '#0A0F27')};
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 20px;
-  background-color: #12769E;
-  color: #FCF6F3;
+  color: ${({ theme }) => (theme === 'light' ? '#0A0F27' : '#FCF6F3')};
 `;
 
-const Title = styled.h2`
-  text-decoration: underline;
-  margin-bottom: 20px;
+const Titre = styled.h3`
+  font-size: 2rem;
+  margin: 20px 0;
 `;
 
 const Form = styled.form`
@@ -30,23 +32,27 @@ const Form = styled.form`
 
 const Input = styled.input`
   padding: 10px;
-  border: none;
+  border: 1px solid #0a0f279e;
   border-radius: 5px;
   font-size: 16px;
+  background-color: ${({ theme }) => (theme === 'light' ? '#FCF6F3' : '#FCF6F3')};
+  color: ${({ theme }) => (theme === 'light' ? '#0A0F27' : '#FCF6F3')};
 `;
 
 const TextArea = styled.textarea`
   padding: 10px;
-  border: none;
+  border: 1px solid #0a0f279e;
   border-radius: 5px;
   font-size: 16px;
   resize: none;
+  background-color: ${({ theme }) => (theme === 'light' ? '#FCF6F3' : '#FCF6F3')};
+  color: ${({ theme }) => (theme === 'light' ? '#0A0F27' : '#FCF6F3')};
 `;
 
 const Button = styled.button`
   padding: 10px;
-  background-color: #043775;
-  color: #FCF6F3;
+  background-color: ${({ theme }) => (theme === 'light' ? '#0a0f27' : '#0a0f2761')};
+  color: ${({ theme }) => (theme === 'light' ? '#FCF6F3' : '#FCF6F3')};
   border: none;
   border-radius: 5px;
   font-size: 16px;
@@ -54,11 +60,12 @@ const Button = styled.button`
   transition: background-color 0.3s;
   
   &:hover {
-    background-color: #001952;
+    background-color: ${({ theme }) => (theme === 'light' ? '#001952' : '#043775')};
   }
 `;
 
 const Contact = () => {
+  const { theme } = useTheme();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -79,7 +86,7 @@ const Contact = () => {
       'service_pzkz5vr',   // Replace with your actual Service ID from EmailJS
       'template_5fvrb7o',  // Replace with your actual Template ID from EmailJS
       formData,
-      'w2Uw2DiHJokEK88si'       // Replace with your actual User ID from EmailJS
+      'w2Uw2DiHJokEK88si'  // Replace with your actual User ID from EmailJS
     )
       .then((response) => {
         console.log('SUCCESS!', response.status, response.text);
@@ -93,8 +100,8 @@ const Contact = () => {
   };
 
   return (
-    <Container>
-      <Title>Contact</Title>
+    <Container theme={theme}>
+      <Titre theme={theme}>Contact</Titre>
       <Form onSubmit={handleSubmit}>
         <Input
           type="text"
@@ -103,6 +110,7 @@ const Contact = () => {
           value={formData.name}
           onChange={handleChange}
           required
+          theme={theme}
         />
         <Input
           type="email"
@@ -111,6 +119,7 @@ const Contact = () => {
           value={formData.email}
           onChange={handleChange}
           required
+          theme={theme}
         />
         <Input
           type="text"
@@ -119,6 +128,7 @@ const Contact = () => {
           value={formData.subject}
           onChange={handleChange}
           required
+          theme={theme}
         />
         <TextArea
           name="message"
@@ -127,8 +137,9 @@ const Contact = () => {
           value={formData.message}
           onChange={handleChange}
           required
+          theme={theme}
         />
-        <Button type="submit">Send Message</Button>
+        <Button type="submit" theme={theme}>Send Message</Button>
       </Form>
       {formStatus && <p>{formStatus}</p>}
     </Container>

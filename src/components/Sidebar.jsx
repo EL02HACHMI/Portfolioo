@@ -1,23 +1,18 @@
-import React,{ useContext }from 'react'
+import React from 'react'
 import styled from 'styled-components';
 import photo from '../images/photo.jpeg'; // Correct import statement
-import { AppContext } from '../Api/AppContext';
-
-
+import { FaLinkedin } from "react-icons/fa";
+import { SiGmail } from "react-icons/si";
+import { FaPhoneSquareAlt } from "react-icons/fa";
+import { FaSquareGithub } from "react-icons/fa6";
+import CV from "../images/CV.pdf"
 // #0A0F27  #001952  #043775  #12769E  #FCF6F3
 
 const Container = styled.div`
   position: fixed;
   background-color: #001952 ;
-  width: 24%;
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction:column;
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+  
+  
 `;
 
 const Icon = styled.img`
@@ -28,41 +23,52 @@ const Icon = styled.img`
 `;
 
 const List = styled.div`
-  width: 100%;
+
 `;
 
-const Text = styled.p`
-  font-family: 'Poppins',sans-serif;
-  font-size: 1.2rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 10px;
-  width: 100%;
-
-  &:hover{
-    background-color: #ffffff;
-    color: #043775;
-    /* border-radius: 15px 0px 15px 0; */
-    cursor: pointer;
-  }
+const Link = styled.a`
+  
+  
 `;
 
+const Groupe = styled.div`
+ 
+`;
+
+const Btn = styled.button`
+  
+
+`;
 
 
 const Sidebar = () => {
 
-  const { setSelectedSection } = useContext(AppContext);
+  
 
 
   return (
     <Container>
       <Icon src={photo} alt="icon" />
       <List>
-        <Text onClick={()=>setSelectedSection('Profil')}>Profil</Text>
-        <Text onClick={()=>setSelectedSection('Contact')}>Contact</Text>
-        <Text onClick={()=>setSelectedSection('Projects')}>Projects</Text>
-        <Text onClick={()=>setSelectedSection('Education')}>Education</Text>
+        <Groupe>
+        <FaLinkedin  size={25}/>
+        <Link href="https://www.linkedin.com/in/abdessamade-el-hachmi/">LinkedIn</Link>
+        </Groupe>
+        <Groupe>
+        <SiGmail  size={25}/>
+        <Link>abdessamadeelhachmi@gmail.com</Link>
+        </Groupe>
+        <Groupe>
+        <FaPhoneSquareAlt  size={25}/>
+        <Link>+33 766 072 476</Link>
+        </Groupe>
+        <Groupe >
+        <FaSquareGithub size={25}/>
+        <Link href="https://github.com/EL02HACHMI">EL02HACHMI</Link>
+        </Groupe>
+        <Link href={CV}>
+        <Btn download>Resume</Btn>
+        </Link>
       </List>
     </Container>
   )

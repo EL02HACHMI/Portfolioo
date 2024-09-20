@@ -1,54 +1,32 @@
 import React from 'react';
 import styled from 'styled-components';
+import { useTheme } from '../common/ThemeContext';
 
 // Styled Components
 const Container = styled.div`
-  height: 100%;
-  width: 100%;
+  height: 100vh;
   padding: 20px;
-  background-color: #12769E;
+  background-color: ${({ theme }) => (theme === 'light' ? '#FCF6F3' : '#0A0F27')};
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   gap: 20px;
-  color: #FCF6F3;
+  color: ${({ theme }) => (theme === 'light' ? '#0A0F27' : '#FCF6F3')};
   flex-direction: column;
   position: relative;
+
+
 `;
 
 const Titre = styled.h3`
-  position: absolute;
-  top: 10vh;
-  left: 10vw;
-  color: #fcf6f3;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  cursor: pointer; /* Add this for better user feedback */
-
-  &::before {
-    content: "";
-    background: #001952;
-    width: 100px;
-    height: 4px;
-    position: absolute;
-    top: 35px;
-    border-radius: 50px;
-  }
-
-  /* Initial state for transition */
-  transform: translateX(0);
-  transition: transform 0.5s ease-in-out; /* Apply transition to the transform property */
-
-  &:hover {
-    transform: translateX(10px); /* Move title to the right on hover */
-  }
+   font-size: 2rem;
+  margin: 20px 0;
 `;
+
 const Card = styled.div`
-height: 50%;
-  background-color: #043775;
+  height: 100%;
+  background-color: ${({ theme }) => (theme === 'light' ? '#fff' : '#043775')};
   border-radius: 8px;
   padding: 20px;
   width: 280px;
@@ -71,55 +49,65 @@ const Title = styled.h3`
 const Description = styled.p`
   font-size: 14px;
   margin: 0 0 15px 0;
-  color: #FCF6F3;
+  color: ${({ theme }) => (theme === 'light' ? '#0A0F27' : '#FCF6F3')};
+`;
+const Wrapper = styled.div`
+ display: flex;
+ flex-wrap: wrap;
+ gap: 20px;
 `;
 
 const Link = styled.a`
   text-decoration: none;
-  color: #FCF6F3;
-  background-color: #001952;
+  color: ${({ theme }) => (theme === 'light' ? '#0A0F27' : '#FCF6F3')};
+  background-color: ${({ theme }) => (theme === 'light' ? '#FCF6F3' : '#001952')};
   padding: 8px 16px;
   border-radius: 5px;
   transition: background-color 0.3s;
 
   &:hover {
-    background-color: #0A0F27;
+    background-color: ${({ theme }) => (theme === 'light' ? '#0A0F27' : '#FCF6F3')};
+    color: ${({ theme }) => (theme === 'light' ? '#FCF6F3' : '#001952')};
   }
 `;
 
 // Project Data
 const projectData = [
   {
-    title: 'Project 1',
-    description: 'A brief description of Project 1, detailing its purpose and technologies used.',
-    githubLink: 'https://github.com/your-username/project1',
+    title: 'Illumi',
+    description: 'Ecommerce Website using React js only frony end',
+    githubLink: 'https://github.com/EL02HACHMI/E-commerce-Website',
   },
   {
-    title: 'Project 2',
-    description: 'A brief description of Project 2, detailing its purpose and technologies used.',
-    githubLink: 'https://github.com/your-username/project2',
+    title: 'RUNNIN',
+    description: '2D Platformer game multiplayer in Unity.',
+    githubLink: 'https://github.com/EL02HACHMI/RUNNIN',
   },
   {
-    title: 'Project 3',
-    description: 'A brief description of Project 2, detailing its purpose and technologies used.',
-    githubLink: 'https://github.com/your-username/project2',
+    title: 'Favorite champion',
+    description: 'It s a Website that I create for fun this webiste have around 120 champion of LOL you can choose your favorite champ in league of legends ',
+    githubLink: 'https://github.com/EL02HACHMI/Favorite-Champ',
   }
-  
 ];
 
 const Projects = () => {
+  const { theme } = useTheme();
+
   return (
-    <Container>
-      <Titre>My Project</Titre>
+    <Container theme={theme}>
+      <Titre theme={theme}>My Projects</Titre>
+
+      <Wrapper>
       {projectData.map((project, index) => (
-        <Card key={index}>
+        <Card key={index} theme={theme}>
           <Title>{project.title}</Title>
-          <Description>{project.description}</Description>
-          <Link href={project.githubLink} target="_blank" rel="noopener noreferrer">
+          <Description theme={theme}>{project.description}</Description>
+          <Link href={project.githubLink} target="_blank" rel="noopener noreferrer" theme={theme}>
             View on GitHub
           </Link>
         </Card>
       ))}
+      </Wrapper>
     </Container>
   );
 };

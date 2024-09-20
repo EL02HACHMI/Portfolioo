@@ -1,92 +1,119 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import styled from 'styled-components';
+import photo from "../images/photo.jpeg";
+import { IoMdSunny } from "react-icons/io";
+import { FaLinkedin } from "react-icons/fa";
+import { SiGmail } from "react-icons/si";
+import { FaPhoneSquareAlt } from "react-icons/fa";
+import { FaSquareGithub } from "react-icons/fa6";
+import CV from "../images/CV.pdf";
+import { MdModeNight } from "react-icons/md";
 
+import { useTheme } from '../common/ThemeContext';
 // #0A0F27  #001952  #043775  #12769E  #FCF6F3
 
 const Container = styled.div`
-  background-color: #12769E;
-  color: #fcf6f3;
- height: 100vh;
- display: flex;
- gap: 10px;
- flex-direction: column;
- justify-content: space-around;
- align-items: center;
- position: relative;
-`;
-
-const Title = styled.h2`
-  position: relative;
-  right: 35%;
-  color: #fcf6f3;
+  background-color: ${({ theme }) => (theme === 'light' ? '#FCF6F3' : '#0A0F27')};
+  color: ${({ theme }) => (theme === 'light' ? '#0A0F27' : '#FCF6F3')};
+  width: 100vw;
+  height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer; /* Add this for better user feedback */
-
-  &::before {
-    content: "";
-    background: #001952;
-    width: 100%;
-    height: 4px;
-    position: absolute;
-    top: 35px;
-    border-radius: 50px;
-  }
-
-  /* Initial state for transition */
-  transform: translateX(0);
-  transition: transform 0.5s ease-in-out; /* Apply transition to the transform property */
-
-  &:hover {
-    transform: translateX(10px); /* Move title to the right on hover */
-  }
+  flex-direction: column;
+  gap: 5px;
 `;
 
 const ProfileSection = styled.div`
-  position: relative;
-  top: -3%;
+  width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: flex-start;
-  height: 100%;
-  width: 90%;
+  align-items: center;
+`;
+
+const Groupe = styled.div`
   position: relative;
+
+  .icon {
+    position: absolute;
+    right: 0;
+    cursor: pointer;
+  }
+`;
+
+const Summary = styled.h3`
+  text-align: center;
   padding: 10px;
-  background-color: #043775;
-  border-radius: 10px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  letter-spacing: 2px;
+  font-size: 20px;
 `;
 
-const Summary = styled.p`
-  line-height: 1.5;
-  text-align: justify;
-  height:100% ;
+const Text = styled.p`
+  text-align: center;
+  padding: 10px;
+  letter-spacing: 2px;
+  width: 50%;
+  font-size: 20px;
 `;
 
-const SkillsContainer = styled.div`
+const Me = styled.h1`
+  text-align: center;
+  font-family: 'Roboto mono';
+  letter-spacing: 2px;
+  
+`;
+
+const Picture = styled.img`
+  width: 200px;
+  height: 200px;
+  border: none;
+  border-radius: 50%;
+`;
+
+const List = styled.div`
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
 `;
 
-const Skill = styled.span`
-  padding: 5px 10px;
-  background-color: #fcf6f3;
-  color: #0a0f27;
-  border-radius: 5px;
-  font-size: 14px;
+const Link = styled.a`
+  text-decoration: none;
+  color: ${({ theme }) => (theme === 'light' ? '#0A0F27' : '#FCF6F3')};
+  &:hover{
+    transform: scale(1.1);
+    transition: all .3s ease-in-out;
+    }
 `;
 
-const Language = styled.div`
-  margin: 5px 0;
+const Btn = styled.button`
+  width: 100px;
+  height: 50px;
+  font-size: 1.1rem;
+  font-family: 'Roboto mono';
+  border-radius: 5%;
+  border: none;
+  margin: 10px 0;
+  cursor: pointer;
+  background-color: ${({ theme }) => (theme === 'light' ? '#0A0F27' : '#FCF6F3')};
+  color: ${({ theme }) => (theme === 'light' ? '#FCF6F3' : '#0A0F27')};
+  scale: 1;
+  &:hover{
+    transform: scale(1.1);
+    transition: all .6s ease-in-out;
+    background-color:${({ theme }) => (theme === 'light' ? '#FCF6F3' : '#0A0F27')};
+    color:${({ theme }) => (theme === 'light' ? '#0A0F27' : '#FCF6F3')}; 
+    border-color: ${({ theme }) => (theme === 'light' ? '#0A0F27' : '#FCF6F3')};
+    border: 1px solid;
+  }
 `;
 
 // Example Profile data
 const profileData = {
   summary:
-    "Passionate software engineer with expertise in full-stack development, specializing in building scalable and efficient applications. Proficient in JavaScript, React, Node.js, and Python. Highly motivated, quick learner with a commitment to continuous improvement and a love for solving complex problems.",
+    "Passionné par la technologie, je souhaite intégrer une équipe dynamique en tant que développeur web en alternance.",
   skills: [
     'JavaScript',
     'React',
@@ -105,29 +132,34 @@ const profileData = {
 };
 
 const Profil = () => {
+  const { theme, toggleTheme } = useTheme();
+  const themeIcon = theme === 'light' ? <IoMdSunny size={25}/> : <MdModeNight size={25}/>;
+
   return (
-    <Container>
-      <Title>Profile</Title>
+    <Container theme={theme}>
       <ProfileSection>
-        <h3>Summary</h3>
-        <Summary>{profileData.summary}</Summary>
+        <Groupe>
+          <div className='icon' onClick={toggleTheme}>
+            {themeIcon}
+          </div>
+          <Picture src={photo} alt="Abdessamade EL HACHMI picture" />
+        </Groupe>
+        <Me>ABDESSAMADE EL HACHMI</Me>
+        <Summary>Etudiant en Master 1 Informatique</Summary>
+        <Text>{profileData.summary}</Text>
       </ProfileSection>
-      <ProfileSection>
-        <h3>Skills</h3>
-        <SkillsContainer>
-          {profileData.skills.map((skill, index) => (
-            <Skill key={index}>{skill}</Skill>
-          ))}
-        </SkillsContainer>
-      </ProfileSection>
-      <ProfileSection>
-        <h3>Languages</h3>
-        {profileData.languages.map((lang, index) => (
-          <Language key={index}>
-            {lang.name} - {lang.level}
-          </Language>
-        ))}
-      </ProfileSection>
+
+      <List>
+        <Link href="https://www.linkedin.com/in/abdessamade-el-hachmi/" theme={theme}>
+          <FaLinkedin size={30} />
+        </Link>
+        <Link href="https://github.com/EL02HACHMI" theme={theme}>
+          <FaSquareGithub size={30} />
+        </Link>
+      </List>
+      <Link href={CV}>
+        <Btn download theme={theme}>Resume</Btn>
+      </Link>
     </Container>
   );
 };
