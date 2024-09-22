@@ -18,12 +18,25 @@ const Container = styled.div`
   color: ${({ theme }) => (theme === 'light' ? '#0A0F27' : '#FCF6F3')};
   flex-direction: column;
   position: relative;
+  padding: 20px;
+  @media (min-width: 320px) {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    height: 100%;
+  }
 `;
 
 const Titre = styled.h3`
   font-size: 2rem;
   margin: 20px 0;
   text-align: center;
+
+  @media (max-width: 768px) {
+    font-size: 1.5rem;
+  }
+  @media (max-width: 320px) {
+    font-size: 1.2rem;
+  }
 `;
 
 const Card = styled.div`
@@ -43,6 +56,17 @@ const Card = styled.div`
 
   &:hover .info {
     opacity: 1;
+  }
+
+  @media (max-width: 768px) {
+    height: 300px;
+    max-width: 300px;
+  }
+
+  @media (max-width: 320px) {
+    height: 25%;
+    max-width: 90%;
+
   }
 `;
 
@@ -82,12 +106,28 @@ const Title = styled.h3`
   margin: 0;
   margin-bottom: 10px;
   font-size: 20px;
+
+  @media (max-width: 768px) {
+    font-size: 18px;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 16px;
+  }
 `;
 
 const Description = styled.p`
   font-size: 14px;
   margin: 0 0 15px 0;
   text-align: center;
+
+  @media (max-width: 768px) {
+    font-size: 12px;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 10px;
+  }
 `;
 
 const Link = styled.a`
@@ -102,6 +142,14 @@ const Link = styled.a`
     color: ${({ theme }) => (theme === 'light' ? '#0A0F27' : '#FCF6F3')};
     background-color: ${({ theme }) => (theme === 'light' ? '#FCF6F3' : '#001952')};
     box-shadow: rgba(0, 0, 0, 0.12) 0px 1px 3px, rgba(0, 0, 0, 0.24) 0px 1px 2px;
+  }
+
+  @media (max-width: 768px) {
+    padding: 6px 12px;
+  }
+
+  @media (max-width: 480px) {
+    padding: 4px 8px;
   }
 `;
 

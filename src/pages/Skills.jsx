@@ -80,12 +80,20 @@ const LanguageSection = styled.div`
   h3{
     margin: 20px 0px;
   }
+
+  
 `;
 
 const LanguageList = styled.div`
   display: flex;
   justify-content: center;
   gap: 20px;
+  @media (min-width: 320px) {
+    flex-direction:column;
+  }
+  @media (min-width: 768px) {
+    flex-direction:row;
+  }
 `;
 
 const Language = styled.div`

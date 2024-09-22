@@ -1,10 +1,8 @@
-import React, { useContext } from 'react';
+import React from 'react';
 import styled, { keyframes } from 'styled-components';
 import photo from "../images/photo.jpeg";
 import { IoMdSunny } from "react-icons/io";
 import { FaLinkedin } from "react-icons/fa";
-import { SiGmail } from "react-icons/si";
-import { FaPhoneSquareAlt } from "react-icons/fa";
 import { FaSquareGithub } from "react-icons/fa6";
 import CV from "../images/CV.pdf";
 import { MdModeNight } from "react-icons/md";
@@ -40,6 +38,17 @@ const Container = styled.div`
   justify-content: center;
   flex-direction: column;
   gap: 1%;
+
+  @media (min-width: 320px) {
+    height: 100%;
+    background-color: ${({ theme }) => (theme === 'light' ? '#FCF6F3' : '#0A0F27')};
+    color: ${({ theme }) => (theme === 'light' ? '#0A0F27' : '#FCF6F3')};
+  }
+
+  @media (max-width: 768px) {
+    
+    height: 100%;
+  }
 `;
 
 const ProfileSection = styled.div`
@@ -48,13 +57,15 @@ const ProfileSection = styled.div`
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  padding-top: 20px;
 `;
 
 const Groupe = styled.div`
   position: relative;
 `;
 
-const Summary = styled.h3`
+const Summary = styled.h3` 
+width: 80%;
   text-align: center;
   padding: 10px;
   letter-spacing: 2px;
@@ -145,7 +156,7 @@ const Profil = () => {
     <Container theme={theme}>
       <ProfileSection>
         <Groupe>
-          {/* Add bouncing effect to the icon */}
+          
           <BouncingIcon onClick={toggleTheme}>
             {themeIcon}
           </BouncingIcon>

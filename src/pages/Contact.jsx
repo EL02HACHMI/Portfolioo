@@ -6,23 +6,44 @@ import contact1 from '../images/contact1.jpg';
 
 // Styled Components
 const Container = styled.div`
+position: relative;
   height: 100dvh;
   padding: 20px;
   width: 100%;
   background-color: ${({ theme }) => (theme === 'light' ? '#FCF6F3' : '#0A0F27')};
+  color: ${({ theme }) => (theme === 'light' ? '#0A0F27' : '#FCF6F3')};
   display: flex;
   align-items: center;
   justify-content: center;
-  position: relative;
-  color: ${({ theme }) => (theme === 'light' ? '#0A0F27' : '#FCF6F3')};
   flex-direction: row;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    padding: 10px;
+  }
+`;
+
+const Wrapper = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  width: 100%;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
 `;
 
 const ImageWrapper = styled.div`
-  flex: 1; 
+  flex: 1;
   display: flex;
   justify-content: center;
   align-items: center;
+
+  @media (max-width: 768px) {
+    display: none;
+  }
 `;
 
 const Image = styled.img`
@@ -32,7 +53,7 @@ const Image = styled.img`
 `;
 
 const FormWrapper = styled.div`
-  flex: 1; 
+  flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -44,6 +65,11 @@ const Titre = styled.h3`
   margin: 20px 0;
   position: absolute;
   top: 5dvh;
+
+  @media (max-width: 768px) {
+    font-size: 1.5rem;
+    top: 2dvh;
+  }
 `;
 
 const Form = styled.form`
@@ -52,6 +78,10 @@ const Form = styled.form`
   width: 80%;
   max-width: 500px;
   gap: 15px;
+
+  @media (max-width: 768px) {
+    width: 100%;
+  }
 `;
 
 const Input = styled.input`
@@ -61,6 +91,10 @@ const Input = styled.input`
   font-size: 16px;
   background-color: ${({ theme }) => (theme === 'light' ? '#FCF6F3' : '#FCF6F3')};
   color: ${({ theme }) => (theme === 'light' ? '#0A0F27' : '#FCF6F3')};
+
+  @media (max-width: 768px) {
+    font-size: 14px;
+  }
 `;
 
 const TextArea = styled.textarea`
@@ -71,6 +105,10 @@ const TextArea = styled.textarea`
   resize: none;
   background-color: ${({ theme }) => (theme === 'light' ? '#FCF6F3' : '#FCF6F3')};
   color: ${({ theme }) => (theme === 'light' ? '#0A0F27' : '#FCF6F3')};
+
+  @media (max-width: 768px) {
+    font-size: 14px;
+  }
 `;
 
 const Button = styled.button`
@@ -86,6 +124,10 @@ const Button = styled.button`
   &:hover {
     background-color: ${({ theme }) => (theme === 'light' ? '#001952' : '#043775')};
     color: ${({ theme }) => (theme === 'light' ? '#FCF6F3' : '#FCF6F3')};
+  }
+
+  @media (max-width: 768px) {
+    font-size: 14px;
   }
 `;
 
@@ -127,6 +169,8 @@ const Contact = () => {
   return (
     <Container theme={theme}>
       <Titre theme={theme}>Contact</Titre>
+      <Wrapper>
+
       <ImageWrapper>
         <Image src={contact1} alt="Contact" />
       </ImageWrapper>
@@ -172,6 +216,8 @@ const Contact = () => {
         </Form>
         {formStatus && <p>{formStatus}</p>}
       </FormWrapper>
+      </Wrapper>
+
     </Container>
   );
 };

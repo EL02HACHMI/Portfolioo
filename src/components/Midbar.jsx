@@ -11,6 +11,10 @@ import Skills from '../pages/Skills'
 
 const Container = styled.div`
   overflow-x: hidden;
+
+  @media (max-width: 390px) {
+    font-size: 1.2rem;
+  }
 `;
 
 const Midbar = () => {

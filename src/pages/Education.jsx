@@ -15,6 +15,11 @@ width: 100%;
   flex-direction: column;
   gap: 5px;
   font-family: 'Rubik';
+
+  @media (min-width: 320px) {
+    font-size: 14px;
+    height: 100%;
+  }
 `;
 
 const Title = styled.h1`
