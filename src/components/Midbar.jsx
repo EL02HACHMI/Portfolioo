@@ -4,12 +4,13 @@ import Contact from '../pages/Contact'
 import Education from '../pages/Education'
 import Profil from '../pages/Profil'
 import Projects from '../pages/Projects'
+import Skills from '../pages/Skills'
 
 
 // #0A0F27  #001952  #043775  #12769E  #FCF6F3
 
 const Container = styled.div`
-
+  overflow-x: hidden;
 `;
 
 const Midbar = () => {
@@ -17,6 +18,7 @@ const Midbar = () => {
   return (
     <Container>
       <Profil/>
+      <Skills/>
       <Education/>
       <Projects/>
       <Contact/>

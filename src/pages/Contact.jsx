@@ -6,18 +6,20 @@ import contact1 from '../images/contact1.jpg';
 
 // Styled Components
 const Container = styled.div`
-  height: 100vh;
+  height: 100dvh;
   padding: 20px;
+  width: 100%;
   background-color: ${({ theme }) => (theme === 'light' ? '#FCF6F3' : '#0A0F27')};
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
+  position: relative;
   color: ${({ theme }) => (theme === 'light' ? '#0A0F27' : '#FCF6F3')};
   flex-direction: row;
 `;
 
 const ImageWrapper = styled.div`
-  flex: 1;
+  flex: 1; 
   display: flex;
   justify-content: center;
   align-items: center;
@@ -30,7 +32,7 @@ const Image = styled.img`
 `;
 
 const FormWrapper = styled.div`
-  flex: 1;
+  flex: 1; 
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -40,6 +42,8 @@ const FormWrapper = styled.div`
 const Titre = styled.h3`
   font-size: 2rem;
   margin: 20px 0;
+  position: absolute;
+  top: 5dvh;
 `;
 
 const Form = styled.form`
@@ -104,10 +108,10 @@ const Contact = () => {
     e.preventDefault();
 
     emailjs.send(
-      'service_pzkz5vr',   // Replace with your actual Service ID from EmailJS
-      'template_5fvrb7o',  // Replace with your actual Template ID from EmailJS
+      'service_pzkz5vr',   
+      'template_5fvrb7o',  
       formData,
-      'w2Uw2DiHJokEK88si'  // Replace with your actual User ID from EmailJS
+      'w2Uw2DiHJokEK88si'  
     )
       .then((response) => {
         console.log('SUCCESS!', response.status, response.text);
@@ -122,16 +126,16 @@ const Contact = () => {
 
   return (
     <Container theme={theme}>
+      <Titre theme={theme}>Contact</Titre>
       <ImageWrapper>
         <Image src={contact1} alt="Contact" />
       </ImageWrapper>
       <FormWrapper>
-        <Titre theme={theme}>Contact</Titre>
         <Form onSubmit={handleSubmit}>
           <Input
             type="text"
             name="name"
-            placeholder="Your Name"
+            placeholder="Nom et Prénom"
             value={formData.name}
             onChange={handleChange}
             required
@@ -140,7 +144,7 @@ const Contact = () => {
           <Input
             type="email"
             name="email"
-            placeholder="Your Email"
+            placeholder="Adresse Email"
             value={formData.email}
             onChange={handleChange}
             required
@@ -149,7 +153,7 @@ const Contact = () => {
           <Input
             type="text"
             name="subject"
-            placeholder="Subject"
+            placeholder="Objet"
             value={formData.subject}
             onChange={handleChange}
             required
@@ -158,13 +162,13 @@ const Contact = () => {
           <TextArea
             name="message"
             rows="5"
-            placeholder="Your Message"
+            placeholder="Votre Message"
             value={formData.message}
             onChange={handleChange}
             required
             theme={theme}
           />
-          <Button type="submit" theme={theme}>Send</Button>
+          <Button type="Envoyer" theme={theme}>Send</Button>
         </Form>
         {formStatus && <p>{formStatus}</p>}
       </FormWrapper>

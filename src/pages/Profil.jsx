@@ -1,5 +1,5 @@
 import React, { useContext } from 'react';
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 import photo from "../images/photo.jpeg";
 import { IoMdSunny } from "react-icons/io";
 import { FaLinkedin } from "react-icons/fa";
@@ -8,10 +8,28 @@ import { FaPhoneSquareAlt } from "react-icons/fa";
 import { FaSquareGithub } from "react-icons/fa6";
 import CV from "../images/CV.pdf";
 import { MdModeNight } from "react-icons/md";
-
 import { useTheme } from '../common/ThemeContext';
-// #0A0F27  #001952  #043775  #12769E  #FCF6F3
 
+// Create the bounce keyframe animation
+const bounce = keyframes`
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+`;
+
+// Apply the animation to the icon when rendering
+const BouncingIcon = styled.div`
+  display: inline-block;
+  animation: ${bounce} 1.5s infinite;  // Animation runs infinitely
+  cursor: pointer;
+  position: absolute;
+  right: 0;
+`;
+
+// Rest of your styled-components
 const Container = styled.div`
   background-color: ${({ theme }) => (theme === 'light' ? '#FCF6F3' : '#0A0F27')};
   color: ${({ theme }) => (theme === 'light' ? '#0A0F27' : '#FCF6F3')};
@@ -34,12 +52,6 @@ const ProfileSection = styled.div`
 
 const Groupe = styled.div`
   position: relative;
-
-  .icon {
-    position: absolute;
-    right: 0;
-    cursor: pointer;
-  }
 `;
 
 const Summary = styled.h3`
@@ -61,7 +73,6 @@ const Me = styled.h1`
   text-align: center;
   font-family: 'Roboto mono';
   letter-spacing: 2px;
-  
 `;
 
 const Picture = styled.img`
@@ -106,7 +117,6 @@ const Btn = styled.button`
   }
 `;
 
-// Example Profile data
 const profileData = {
   summary:
     "Passionné par la technologie, je souhaite intégrer une équipe dynamique en tant que développeur web en alternance.",
@@ -135,9 +145,10 @@ const Profil = () => {
     <Container theme={theme}>
       <ProfileSection>
         <Groupe>
-          <div className='icon' onClick={toggleTheme}>
+          {/* Add bouncing effect to the icon */}
+          <BouncingIcon onClick={toggleTheme}>
             {themeIcon}
-          </div>
+          </BouncingIcon>
           <Picture src={photo} alt="Abdessamade EL HACHMI picture" />
         </Groupe>
         <Me>ABDESSAMADE EL HACHMI</Me>
@@ -153,8 +164,8 @@ const Profil = () => {
           <FaSquareGithub size={30} />
         </Link>
       </List>
-      <Link href={CV}>
-        <Btn download theme={theme}>Resume</Btn>
+      <Link download href={CV}>
+        <Btn  theme={theme}>Resume</Btn>
       </Link>
     </Container>
   );

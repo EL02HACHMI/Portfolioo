@@ -3,7 +3,7 @@ import Midbar from "./components/Midbar";
 import Sidebar from "./components/Sidebar";
 import styled, { createGlobalStyle } from 'styled-components';
 import { BrowserRouter as Router } from 'react-router-dom'; // Import for routing
-
+import Footer from "./components/Footer"
 // Global style to reset default margin and padding
 const GlobalStyle = createGlobalStyle`
   * {
@@ -14,10 +14,7 @@ const GlobalStyle = createGlobalStyle`
   }
 `;
 
-// Color Palette: #0A0F27, #001952, #043775, #12769E, #FCF6F3
-const Container = styled.div`
 
-`;
 
 
 
@@ -28,9 +25,10 @@ function App() {
     // <AppProvider style={{ backgroundColor: 'black', margin: 0, padding: 0 }}>
       <Router> 
         <GlobalStyle />
-        <Container>
+       
               <Midbar />
-        </Container>
+       
+        <Footer/>
       </Router>
     // </AppProvider>
   );
