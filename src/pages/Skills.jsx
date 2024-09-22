@@ -160,7 +160,7 @@ const Skills = () => {
 
   return (
     <SkillsSection theme={theme}>
-      <SkillsTitle>COMPÉTENCES TECHNIQUE</SkillsTitle>
+      <SkillsTitle>Compétences techniques</SkillsTitle>
       <SkillsGrid>
         {profileData.skills.map((skill, index) => (
           <SkillCard key={index} theme={theme}>
