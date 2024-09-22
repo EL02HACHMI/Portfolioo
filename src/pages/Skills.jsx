@@ -149,9 +149,10 @@ const profileData = {
       { name: 'C++', level: 60 },
     ],
     languages: [
-      { name: 'French', level: 'Native' },
-      { name: 'English', level: 'Fluent' },
-      { name: 'Arabic', level: 'Fluent' },
+      { name: 'Français', level: 'Langue maternelle' },
+      { name: 'Anglais', level: 'Courant' },
+      { name: 'Arabe', level: 'Courant' },
+
     ],
   };
 const Skills = () => {

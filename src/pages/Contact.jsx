@@ -157,18 +157,18 @@ const Contact = () => {
     )
       .then((response) => {
         console.log('SUCCESS!', response.status, response.text);
-        setFormStatus('Message sent successfully!');
+        setFormStatus('Le message a été envoyé avec succès');
         setFormData({ name: '', email: '', subject: '', message: '' });
       })
       .catch((error) => {
         console.error('FAILED...', error);
-        setFormStatus('Failed to send the message. Please try again.');
+        setFormStatus('Échec de l\'envoi du message. Veuillez réessayer.');
       });
   };
 
   return (
     <Container theme={theme}>
-      <Titre theme={theme}>Contact</Titre>
+      <Titre theme={theme}>Contacte</Titre>
       <Wrapper>
 
       <ImageWrapper>

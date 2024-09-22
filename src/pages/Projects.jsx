@@ -157,22 +157,23 @@ const Link = styled.a`
 const projectData = [
   {
     title: 'Illumi',
-    description: 'Ecommerce Website using React js only front end',
+    description: 'Site e-commerce utilisant React.js, uniquement le front-end.',
     githubLink: 'https://github.com/EL02HACHMI/E-commerce-Website',
     img: Illumi,
   },
   {
     title: 'RUNNIN',
-    description: '2D Platformer game multiplayer in Unity.',
+    description: 'Jeu de plateforme 2D multijoueur développé avec Unity.',
     githubLink: 'https://github.com/EL02HACHMI/RUNNIN',
     img: RUNNIN,
   },
   {
-    title: 'Favorite champion',
-    description: 'A website that I created for fun. This website has around 120 champions of LOL. You can choose your favorite champ in League of Legends.',
+    title: 'Champion préféré',
+    description: 'Un site web que j\'ai créé pour le plaisir. Ce site présente environ 120 champions de LOL. Vous pouvez choisir votre champion préféré dans League of Legends.',
     githubLink: 'https://github.com/EL02HACHMI/Favorite-Champ',
     img: lol,
   },
+  
 ];
 
 const Projects = () => {
@@ -180,7 +181,7 @@ const Projects = () => {
 
   return (
     <Container theme={theme}>
-      <Titre>My Projects</Titre>
+      <Titre>Mes Projets</Titre>
       <Wrapper>
         {projectData.map((project, index) => (
           <Card key={index} theme={theme}>
@@ -189,7 +190,7 @@ const Projects = () => {
               <Title>{project.title}</Title>
               <Description>{project.description}</Description>
               <Link href={project.githubLink} target="_blank" rel="noopener noreferrer" theme={theme}>
-                View on GitHub
+              Voir sur GitHub
               </Link>
             </Info>
           </Card>
