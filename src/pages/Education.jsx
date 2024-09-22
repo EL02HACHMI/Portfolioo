@@ -199,7 +199,7 @@ const Flag = styled.div`
   
     return (
       <Container theme={theme}>
-        <Title>Education</Title>
+        <Title>Éducation</Title>
         {educationData.map((item, index) => (
           <Item key={index} onClick={() => handleItemClick(index)} theme={theme}>
             <Degree>

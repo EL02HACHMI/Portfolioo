@@ -38,6 +38,7 @@ const SkillsTitle = styled.h2`
   font-size: 2rem;
   margin-bottom: 20px;
   text-align: center;
+  text-transform: capitalize;
 `;
 
 // Styled container for skill cards
@@ -158,7 +159,7 @@ const Skills = () => {
 
   return (
     <SkillsSection theme={theme}>
-      <SkillsTitle>My Skills</SkillsTitle>
+      <SkillsTitle>COMPÉTENCES TECHNIQUE</SkillsTitle>
       <SkillsGrid>
         {profileData.skills.map((skill, index) => (
           <SkillCard key={index} theme={theme}>
@@ -169,7 +170,7 @@ const Skills = () => {
       </SkillsGrid>
 
       <LanguageSection>
-        <h3>Languages</h3>
+        <h3>Langues</h3>
         <LanguageList>
           {profileData.languages.map((language, index) => (
             <Language key={index} theme={theme}>
