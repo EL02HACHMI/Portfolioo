@@ -130,7 +130,7 @@ const Btn = styled.button`
 
 const profileData = {
   summary:
-    "Passionné par la technologie, je souhaite intégrer une équipe dynamique en tant que développeur web en alternance.",
+    "Comme un code sans bug n'existe pas, je vois chaque défi technologique comme une opportunité d'apprendre et de progresser.",
   skills: [
     'JavaScript',
     'React',
@@ -176,7 +176,7 @@ const Profil = () => {
         </Link>
       </List>
       <Link download href={CV}>
-        <Btn  theme={theme}>Resume</Btn>
+        <Btn  theme={theme}>Mon CV</Btn>
       </Link>
     </Container>
   );
