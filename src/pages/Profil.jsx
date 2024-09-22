@@ -15,13 +15,13 @@ import { useTheme } from '../common/ThemeContext';
 const Container = styled.div`
   background-color: ${({ theme }) => (theme === 'light' ? '#FCF6F3' : '#0A0F27')};
   color: ${({ theme }) => (theme === 'light' ? '#0A0F27' : '#FCF6F3')};
-  width: 100vw;
-  height: 100vh;
+  width: 100dvw;
+  height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  gap: 5px;
+  gap: 1%;
 `;
 
 const ProfileSection = styled.div`
@@ -82,10 +82,6 @@ const List = styled.div`
 const Link = styled.a`
   text-decoration: none;
   color: ${({ theme }) => (theme === 'light' ? '#0A0F27' : '#FCF6F3')};
-  &:hover{
-    transform: scale(1.1);
-    transition: all .3s ease-in-out;
-    }
 `;
 
 const Btn = styled.button`
@@ -99,9 +95,9 @@ const Btn = styled.button`
   cursor: pointer;
   background-color: ${({ theme }) => (theme === 'light' ? '#0A0F27' : '#FCF6F3')};
   color: ${({ theme }) => (theme === 'light' ? '#FCF6F3' : '#0A0F27')};
-  scale: 1;
+  scale: 0.9;
   &:hover{
-    transform: scale(1.1);
+    transform: scale(1);
     transition: all .6s ease-in-out;
     background-color:${({ theme }) => (theme === 'light' ? '#FCF6F3' : '#0A0F27')};
     color:${({ theme }) => (theme === 'light' ? '#0A0F27' : '#FCF6F3')}; 

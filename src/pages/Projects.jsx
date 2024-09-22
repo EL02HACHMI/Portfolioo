@@ -1,11 +1,14 @@
 import React from 'react';
 import styled from 'styled-components';
+import PropTypes from 'prop-types';
 import { useTheme } from '../common/ThemeContext';
+import lol from '../images/lol.jpg';
+import Illumi from '../images/Illumi.jpg';
+import RUNNIN from '../images/RUNNIN.jpg';
 
 // Styled Components
 const Container = styled.div`
-  height: 100vh;
-  padding: 20px;
+  height: 100dvh;
   background-color: ${({ theme }) => (theme === 'light' ? '#FCF6F3' : '#0A0F27')};
   display: flex;
   flex-wrap: wrap;
@@ -15,21 +18,21 @@ const Container = styled.div`
   color: ${({ theme }) => (theme === 'light' ? '#0A0F27' : '#FCF6F3')};
   flex-direction: column;
   position: relative;
-
-
 `;
 
 const Titre = styled.h3`
-   font-size: 2rem;
+  font-size: 2rem;
   margin: 20px 0;
+  text-align: center;
 `;
 
 const Card = styled.div`
-  height: 100%;
-  background-color: ${({ theme }) => (theme === 'light' ? '#fff' : '#043775')};
+  height: 400px;
+  width: 100%;
+  max-width: 400px;
   border-radius: 8px;
-  padding: 20px;
-  width: 280px;
+  overflow: hidden;
+  position: relative;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   transition: transform 0.3s, box-shadow 0.3s;
 
@@ -37,37 +40,68 @@ const Card = styled.div`
     transform: translateY(-10px);
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
   }
+
+  &:hover .info {
+    opacity: 1;
+  }
+`;
+
+const Wrapper = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  width: 100%;
+  padding: 0 20px;
+`;
+
+const Image = styled.img`
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  transition: opacity 0.3s;
+`;
+
+const Info = styled.div`
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.3s;
 `;
 
 const Title = styled.h3`
   margin: 0;
   margin-bottom: 10px;
   font-size: 20px;
-  text-decoration: underline;
 `;
 
 const Description = styled.p`
   font-size: 14px;
   margin: 0 0 15px 0;
-  color: ${({ theme }) => (theme === 'light' ? '#0A0F27' : '#FCF6F3')};
-`;
-const Wrapper = styled.div`
- display: flex;
- flex-wrap: wrap;
- gap: 20px;
+  text-align: center;
 `;
 
 const Link = styled.a`
   text-decoration: none;
-  color: ${({ theme }) => (theme === 'light' ? '#0A0F27' : '#FCF6F3')};
-  background-color: ${({ theme }) => (theme === 'light' ? '#FCF6F3' : '#001952')};
   padding: 8px 16px;
   border-radius: 5px;
   transition: background-color 0.3s;
-
+  background-color: ${({ theme }) => (theme === 'light' ? '#0A0F27' : '#FCF6F3')};
+  color: ${({ theme }) => (theme === 'light' ? '#FCF6F3' : '#001952')};
+  
   &:hover {
-    background-color: ${({ theme }) => (theme === 'light' ? '#0A0F27' : '#FCF6F3')};
-    color: ${({ theme }) => (theme === 'light' ? '#FCF6F3' : '#001952')};
+    color: ${({ theme }) => (theme === 'light' ? '#0A0F27' : '#FCF6F3')};
+    background-color: ${({ theme }) => (theme === 'light' ? '#FCF6F3' : '#001952')};
+    box-shadow: rgba(0, 0, 0, 0.12) 0px 1px 3px, rgba(0, 0, 0, 0.24) 0px 1px 2px;
   }
 `;
 
@@ -75,19 +109,22 @@ const Link = styled.a`
 const projectData = [
   {
     title: 'Illumi',
-    description: 'Ecommerce Website using React js only frony end',
+    description: 'Ecommerce Website using React js only front end',
     githubLink: 'https://github.com/EL02HACHMI/E-commerce-Website',
+    img: Illumi,
   },
   {
     title: 'RUNNIN',
     description: '2D Platformer game multiplayer in Unity.',
     githubLink: 'https://github.com/EL02HACHMI/RUNNIN',
+    img: RUNNIN,
   },
   {
     title: 'Favorite champion',
-    description: 'It s a Website that I create for fun this webiste have around 120 champion of LOL you can choose your favorite champ in league of legends ',
+    description: 'A website that I created for fun. This website has around 120 champions of LOL. You can choose your favorite champ in League of Legends.',
     githubLink: 'https://github.com/EL02HACHMI/Favorite-Champ',
-  }
+    img: lol,
+  },
 ];
 
 const Projects = () => {
@@ -95,21 +132,27 @@ const Projects = () => {
 
   return (
     <Container theme={theme}>
-      <Titre theme={theme}>My Projects</Titre>
-
+      <Titre>My Projects</Titre>
       <Wrapper>
-      {projectData.map((project, index) => (
-        <Card key={index} theme={theme}>
-          <Title>{project.title}</Title>
-          <Description theme={theme}>{project.description}</Description>
-          <Link href={project.githubLink} target="_blank" rel="noopener noreferrer" theme={theme}>
-            View on GitHub
-          </Link>
-        </Card>
-      ))}
+        {projectData.map((project, index) => (
+          <Card key={index} theme={theme}>
+            <Image src={project.img} alt={project.title} />
+            <Info className="info">
+              <Title>{project.title}</Title>
+              <Description>{project.description}</Description>
+              <Link href={project.githubLink} target="_blank" rel="noopener noreferrer" theme={theme}>
+                View on GitHub
+              </Link>
+            </Info>
+          </Card>
+        ))}
       </Wrapper>
     </Container>
   );
+};
+
+Projects.propTypes = {
+  theme: PropTypes.string,
 };
 
 export default Projects;
