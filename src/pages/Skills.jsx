@@ -121,6 +121,8 @@ const profileData = {
       { name: 'UML', level: 60 },
       { name: 'MERISE', level: 55 },
       { name: 'Méthode Agile', level: 75 },
+      { name: 'Unity', level: 45 },
+      { name: 'C++', level: 60 },
     ],
     languages: [
       { name: 'French', level: 'Native' },
