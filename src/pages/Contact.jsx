@@ -168,7 +168,7 @@ const Contact = () => {
             required
             theme={theme}
           />
-          <Button type="Envoyer" theme={theme}>Send</Button>
+          <Button type="submit" theme={theme}>Envoyer</Button>
         </Form>
         {formStatus && <p>{formStatus}</p>}
       </FormWrapper>
