@@ -148,7 +148,7 @@ const Skills = () => {
         <LanguageList>
           {profileData.languages.map((language, index) => (
             <Language key={index} theme={theme}>
-              {language.name} ({language.level})
+              {language.name} 
             </Language>
           ))}
         </LanguageList>
