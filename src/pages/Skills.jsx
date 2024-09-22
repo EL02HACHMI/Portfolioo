@@ -12,11 +12,19 @@ const fillAnimation = (level) => keyframes`
   }
 `;
 
+// Keyframes for the water flow effect
+const waterFlow = keyframes`
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 100% 100%;
+  }
+`;
+
 // Styled component for the Skills Section
 const SkillsSection = styled.div`
   width: 100%;
-  
-  /* height: 100dvh; */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -38,7 +46,6 @@ const SkillsGrid = styled.div`
   width: 80%;
   flex-wrap: wrap;
   justify-content: center;
-  
   gap: 20px;
 `;
 
@@ -50,7 +57,6 @@ const SkillCard = styled.div`
   width: 150px;
   height: 150px;
   box-shadow: rgba(0, 0, 0, 0.3) 0px 19px 38px, rgba(0, 0, 0, 0.22) 0px 15px 12px;
-
   display: flex;
   align-items: center;
   justify-content: center;
@@ -68,8 +74,19 @@ const WaterFill = styled.div`
   position: absolute;
   bottom: 0;
   width: 100%;
-  background-color: ${({ theme }) => (theme === 'light' ? '#00bfff6f' : '#007bff73')};
-  animation: ${({ level }) => fillAnimation(level)} 2s ease-in-out forwards;
+  background: ${({ theme }) => (theme === 'light' ? '#00bfff6f' : '#007bff73')};
+  background-image: linear-gradient(
+    45deg,
+    ${({ theme }) => (theme === 'light' ? '#00bfff6f' : '#007bff73')} 25%,
+    ${({ theme }) => (theme === 'light' ? '#00bfff3f' : '#007bff3f')} 25%,
+    ${({ theme }) => (theme === 'light' ? '#00bfff3f' : '#007bff3f')} 50%,
+    ${({ theme }) => (theme === 'light' ? '#00bfff6f' : '#007bff73')} 50%,
+    ${({ theme }) => (theme === 'light' ? '#00bfff6f' : '#007bff73')} 75%,
+    ${({ theme }) => (theme === 'light' ? '#00bfff3f' : '#007bff3f')} 75%,
+    ${({ theme }) => (theme === 'light' ? '#00bfff3f' : '#007bff3f')} 100%
+  );
+  background-size: 50px 50px;
+  animation: ${({ level }) => fillAnimation(level)} 2s ease-in-out forwards, ${waterFlow} 5s linear infinite;
   height: ${({ level }) => `${level}%`}; // Ensure level is correctly applied
 `;
 
@@ -77,11 +94,9 @@ const WaterFill = styled.div`
 const LanguageSection = styled.div`
   margin-top: 40px;
   text-align: center;
-  h3{
+  h3 {
     margin: 20px 0px;
   }
-
-  
 `;
 
 const LanguageList = styled.div`
@@ -89,10 +104,10 @@ const LanguageList = styled.div`
   justify-content: center;
   gap: 20px;
   @media (min-width: 320px) {
-    flex-direction:column;
+    flex-direction: column;
   }
   @media (min-width: 768px) {
-    flex-direction:row;
+    flex-direction: row;
   }
 `;
 
@@ -107,7 +122,7 @@ const Language = styled.div`
 // Skill and language data from the profileData object
 const profileData = {
     summary:
-      "Passionné par la technologie, je souhaite intégrer une équipe dynamique en tant que développeur web en alternance.",
+      "Comme un code sans bug n'existe pas, je vois chaque défi technologique comme une opportunité d'apprendre et de progresser.",
     skills: [
       { name: 'HTML', level: 90 },
       { name: 'CSS', level: 85 },
