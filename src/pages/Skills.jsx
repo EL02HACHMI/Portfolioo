@@ -25,6 +25,8 @@ const waterFlow = keyframes`
 // Styled component for the Skills Section
 const SkillsSection = styled.div`
   width: 100%;
+  height: 100%;
+
   display: flex;
   flex-direction: column;
   align-items: center;

@@ -8,7 +8,6 @@ import CV from "../images/CV.pdf";
 import { MdModeNight } from "react-icons/md";
 import { useTheme } from '../common/ThemeContext';
 
-// Create the bounce keyframe animation
 const bounce = keyframes`
   0%, 100% {
     transform: translateY(0);
@@ -18,10 +17,10 @@ const bounce = keyframes`
   }
 `;
 
-// Apply the animation to the icon when rendering
+
 const BouncingIcon = styled.div`
   display: inline-block;
-  animation: ${bounce} 1.5s infinite;  // Animation runs infinitely
+  animation: ${bounce} 1.5s infinite;  
   cursor: pointer;
   position: absolute;
   right: 0;
@@ -53,6 +52,8 @@ const Container = styled.div`
 
 const ProfileSection = styled.div`
   width: 100%;
+  height: 100%;
+
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -73,7 +74,7 @@ width: 80%;
 `;
 
 const Text = styled.p`
-  text-align: center;
+  text-align: start;
   padding: 10px;
   letter-spacing: 2px;
   width: 50%;
@@ -129,8 +130,7 @@ const Btn = styled.button`
 `;
 
 const profileData = {
-  summary:"",
-    // "Comme un code sans bug n'existe pas, je vois chaque défi technologique comme une opportunité d'apprendre et de progresser.",
+  summary:"Je suis un développeur web, avec une solide expérience en gestion de projets et en optimisation de systèmes. Motivé par l'apprentissage de nouvelles technologies pour améliorer mes compétences.",
   skills: [
     'JavaScript',
     'React',
