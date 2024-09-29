@@ -129,8 +129,8 @@ const Btn = styled.button`
 `;
 
 const profileData = {
-  summary:
-    "Comme un code sans bug n'existe pas, je vois chaque défi technologique comme une opportunité d'apprendre et de progresser.",
+  summary:"",
+    // "Comme un code sans bug n'existe pas, je vois chaque défi technologique comme une opportunité d'apprendre et de progresser.",
   skills: [
     'JavaScript',
     'React',
