@@ -126,7 +126,7 @@ const profileData = {
       "Comme un code sans bug n'existe pas, je vois chaque défi technologique comme une opportunité d'apprendre et de progresser.",
     skills: [
       { name: 'HTML', level: 90 },
-      { name: 'CSS', level: 85 },
+      { name: 'CSS', level: 99 },
       { name: 'JavaScript', level: 80 },
       { name: 'React Js', level: 75 },
       { name: 'TailwindCSS', level: 70 },
@@ -138,6 +138,7 @@ const profileData = {
       { name: 'PostgreSQL', level: 65 },
       { name: 'Photoshop', level: 80 },
       { name: 'Illustrator', level: 75 },
+      { name: 'Adobe Xd', level: 75 },
       { name: 'Figma', level: 70 },
       { name: 'Canva', level: 65 },
       { name: 'Git', level: 85 },
@@ -147,11 +148,12 @@ const profileData = {
       { name: 'Méthode Agile', level: 75 },
       { name: 'Unity', level: 45 },
       { name: 'C++', level: 60 },
+      { name: 'Java', level: 50 },
+      { name: 'Docker', level: 60 },
     ],
     languages: [
-      { name: 'Français', level: 'Langue maternelle' },
-      { name: 'Anglais', level: 'Courant' },
-      { name: 'Arabe', level: 'Courant' },
+      { name: 'Français'},
+      { name: 'Anglais'},
 
     ],
   };
