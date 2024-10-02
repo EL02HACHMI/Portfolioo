@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import styled from 'styled-components';
 import emailjs from 'emailjs-com'; // Ensure to install EmailJS with `npm install emailjs-com`
 import { useTheme } from '../common/ThemeContext';
-import contact1 from '../images/contact1.jpg';
+import Me from '../images/Me.png';
 
 // Styled Components
 const Container = styled.div`
@@ -172,7 +172,7 @@ const Contact = () => {
       <Wrapper>
 
       <ImageWrapper>
-        <Image src={contact1} alt="Contact" />
+        <Image src={Me} alt="Contact" />
       </ImageWrapper>
       <FormWrapper>
         <Form onSubmit={handleSubmit}>
