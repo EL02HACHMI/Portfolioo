@@ -125,11 +125,12 @@ const Language = styled.div`
 // Skill and language data from the profileData object
 const profileData = {
     summary:
-      "Comme un code sans bug n'existe pas, je vois chaque défi technologique comme une opportunité d'apprendre et de progresser.",
+      "Ce site reflète mon parcours en développement web, où j’ai acquis des compétences solides en conception et en développement de sites web. Grâce à une maîtrise des technologies telles que HTML, CSS, JavaScript, et divers frameworks, je m'efforce de créer des solutions efficaces et esthétiques.",
     skills: [
       { name: 'HTML', level: 90 },
       { name: 'CSS', level: 99 },
       { name: 'JavaScript', level: 80 },
+      { name: 'TypeScript', level: 60 },
       { name: 'React Js', level: 75 },
       { name: 'TailwindCSS', level: 70 },
       { name: 'Bootstrap', level: 65 },
@@ -147,7 +148,7 @@ const profileData = {
       { name: 'GitHub', level: 80 },
       { name: 'UML', level: 60 },
       { name: 'MERISE', level: 55 },
-      { name: 'Méthode Agile', level: 75 },
+      // { name: 'Méthode Agile', level: 75 },
       { name: 'Unity', level: 45 },
       // { name: 'C++', level: 60 },
       // { name: 'Java', level: 50 },

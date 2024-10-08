@@ -117,6 +117,7 @@ const Title = styled.h3`
 `;
 
 const Description = styled.p`
+  width: 80%;
   font-size: 14px;
   margin: 0 0 15px 0;
   text-align: center;

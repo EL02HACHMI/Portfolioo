@@ -4,7 +4,8 @@ import photo from "../images/photo.jpeg";
 import { IoMdSunny } from "react-icons/io";
 import { FaLinkedin } from "react-icons/fa";
 import { FaSquareGithub } from "react-icons/fa6";
-import CV from "../images/CV.pdf";
+// import CV from "../images/CV.pdf";
+import CV2 from "../images/CV2.pdf";
 import { MdModeNight } from "react-icons/md";
 import { useTheme } from '../common/ThemeContext';
 
@@ -130,8 +131,9 @@ const Btn = styled.button`
 `;
 
 const profileData = {
-  summary:"Je suis un développeur web, avec une solide expérience en gestion de projets et en optimisation de systèmes. Motivé par l'apprentissage de nouvelles technologies pour améliorer mes compétences.",
-  skills: [
+  summary:
+  "Ce site reflète mon parcours en développement web, où j’ai acquis des compétences solides en conception et en développement de sites web.",
+skills: [
     'JavaScript',
     'React',
     'Node.js',
@@ -175,7 +177,7 @@ const Profil = () => {
           <FaSquareGithub size={30} />
         </Link>
       </List>
-      <Link download href={CV}>
+      <Link download href={CV2}>
         <Btn  theme={theme}>Mon CV</Btn>
       </Link>
     </Container>
