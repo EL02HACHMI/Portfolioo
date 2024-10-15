@@ -5,7 +5,7 @@ import { IoMdSunny } from "react-icons/io";
 import { FaLinkedin } from "react-icons/fa";
 import { FaSquareGithub } from "react-icons/fa6";
 // import CV from "../images/CV.pdf";
-import CV2 from "../images/CV2.pdf";
+import MyCV from "../images/MyCV.pdf";
 import { MdModeNight } from "react-icons/md";
 import { useTheme } from '../common/ThemeContext';
 
@@ -177,7 +177,7 @@ const Profil = () => {
           <FaSquareGithub size={30} />
         </Link>
       </List>
-      <Link download href={CV2}>
+      <Link download href={MyCV}>
         <Btn  theme={theme}>Mon CV</Btn>
       </Link>
     </Container>
