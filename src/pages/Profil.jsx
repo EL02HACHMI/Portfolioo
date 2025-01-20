@@ -4,8 +4,7 @@ import photo from "../images/photo.jpeg";
 import { IoMdSunny } from "react-icons/io";
 import { FaLinkedin } from "react-icons/fa";
 import { FaSquareGithub } from "react-icons/fa6";
-// import CV from "../images/CV.pdf";
-import MyCV from "../images/MyCV.pdf";
+import MyCV from "../images/Abdessamade EL HACHMI Cv.pdf";
 import { MdModeNight } from "react-icons/md";
 import { useTheme } from '../common/ThemeContext';
 
