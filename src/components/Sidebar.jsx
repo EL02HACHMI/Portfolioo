@@ -5,7 +5,7 @@ import { FaLinkedin } from "react-icons/fa";
 import { SiGmail } from "react-icons/si";
 import { FaPhoneSquareAlt } from "react-icons/fa";
 import { FaSquareGithub } from "react-icons/fa6";
-import CV from "../images/CV.pdf"
+import CV from "../images/Abdessamade EL HACHMI Cv.pdf"
 // #0A0F27  #001952  #043775  #12769E  #FCF6F3
 
 const Container = styled.div`
