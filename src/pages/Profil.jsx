@@ -164,7 +164,7 @@ const Profil = () => {
           <Picture src={photo} alt="Abdessamade EL HACHMI picture" />
         </Groupe>
         <Me>ABDESSAMADE EL HACHMI</Me>
-        <Summary>Etudiant en Master 1 Informatique</Summary>
+        <Summary>Etudiant en Master 2 MIAGE</Summary>
         <Text>{profileData.summary}</Text>
       </ProfileSection>
 
