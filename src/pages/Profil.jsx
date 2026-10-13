@@ -10,7 +10,6 @@ import luxeMe from '../images/luxeMe.jpg';
 import photo from '../images/photo.jpeg';
 import { scrollToSection } from '../utils/scrollManager';
 import InteractiveFrontEndShowcase from '../components/InteractiveFrontEndShowcase';
-import TextScramble from '../components/TextScramble';
 import MagneticButton from '../components/MagneticButton';
 
 // Register plugin
@@ -103,11 +102,26 @@ const MainTitle = styled.h1`
   text-transform: uppercase;
   color: #ffffff;
   margin: 0;
+  cursor: default;
+  transition: text-shadow 0.4s ease;
+
+  &:hover {
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.35);
+  }
 
   span.outline {
     color: transparent;
-    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.5);
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.55);
     display: block;
+    transition: color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                -webkit-text-stroke 0.35s ease,
+                text-shadow 0.35s ease;
+
+    &:hover {
+      color: #ffffff;
+      -webkit-text-stroke: 1.5px #ffffff;
+      text-shadow: 0 0 35px rgba(255, 255, 255, 0.55);
+    }
   }
 `;
 
@@ -565,13 +579,13 @@ const Profil = () => {
             <div ref={titleRef}>
               <TitleLine>
                 <MainTitle className="hero-line">
-                  <TextScramble text="ABDESSAMADE" />
+                  ABDESSAMADE
                 </MainTitle>
               </TitleLine>
               <TitleLine>
                 <MainTitle className="hero-line">
                   <span className="outline">
-                    <TextScramble text="EL HACHMI" />
+                    EL HACHMI
                   </span>
                 </MainTitle>
               </TitleLine>
