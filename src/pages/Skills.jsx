@@ -1,191 +1,387 @@
-import React from 'react';
-import styled, { keyframes } from 'styled-components';
-import { useTheme } from '../common/ThemeContext';
+import React, { useState, useEffect, useRef } from 'react';
+import styled from 'styled-components';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { FiCode, FiServer, FiDatabase, FiPenTool, FiTool, FiCheck, FiHeart } from 'react-icons/fi';
+import CardTilt from '../components/CardTilt';
 
-// Keyframes for the water filling animation
-const fillAnimation = (level) => keyframes`
-  0% {
-    height: 0%;
-  }
-  100% {
-    height: ${level}%;
-  }
-`;
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
-// Keyframes for the water flow effect
-const waterFlow = keyframes`
-  0% {
-    background-position: 0 0;
-  }
-  100% {
-    background-position: 100% 100%;
-  }
-`;
-
-// Styled component for the Skills Section
-const SkillsSection = styled.div`
-  width: 100%;
-  height: 100%;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 40px 0;
-  background-color: ${({ theme }) => (theme === 'light' ? '#FCF6F3' : '#0A0F27')};
-  color: ${({ theme }) => (theme === 'light' ? '#0A0F27' : '#FCF6F3')};
-`;
-
-const SkillsTitle = styled.h2`
-  font-size: 2rem;
-  margin-bottom: 20px;
-  text-align: center;
-  text-transform: capitalize;
-`;
-
-// Styled container for skill cards
-const SkillsGrid = styled.div`
-  display: flex;
-  width: 80%;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 20px;
-`;
-
-// Each skill card
-const SkillCard = styled.div`
+const SkillsSectionWrapper = styled.section`
   position: relative;
-  background-color: ${({ theme }) => (theme === 'light' ? '#F5F5F5' : '#001F3F')};
-  color: ${({ theme }) => (theme === 'light' ? '#0A0F27' : '#FCF6F3')};
-  width: 150px;
-  height: 150px;
-  box-shadow: rgba(0, 0, 0, 0.3) 0px 19px 38px, rgba(0, 0, 0, 0.22) 0px 15px 12px;
+  background-color: #080808;
+  color: #f5f5f5;
+  padding: 120px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+  @media (max-width: 768px) {
+    padding: 80px 16px;
+  }
+`;
+
+const Inner = styled.div`
+  max-width: 1400px;
+  margin: 0 auto;
+`;
+
+const SectionHeader = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 70px;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+`;
+
+const SectionTag = styled.div`
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  color: #777;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+`;
+
+const SectionHeading = styled.h2`
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0;
+`;
+
+const SectionSub = styled.div`
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.8rem;
+  color: #a3a3a3;
+  letter-spacing: 1px;
+  text-align: right;
+
+  @media (max-width: 768px) {
+    text-align: left;
+  }
+`;
+
+const CategoriesGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+`;
+
+const CategoryCard = styled.div`
+  background: #0d0d0d;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 32px;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.35);
+    transform: translateY(-3px);
+    background: #111111;
+  }
+
+  @media (max-width: 480px) {
+    padding: 24px 20px;
+  }
+`;
+
+const CategoryHeader = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+`;
+
+const CategoryTitleWrap = styled.div`
   display: flex;
   align-items: center;
-  justify-content: center;
-  border-radius: 10px;
-  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
-  font-family: 'Roboto mono';
-  font-size: 1.2rem;
-  letter-spacing: 1px;
-  cursor: pointer;
-  overflow: hidden;
+  gap: 12px;
 `;
 
-// Water fill effect
-const WaterFill = styled.div`
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  background: ${({ theme }) => (theme === 'light' ? '#00bfff6f' : '#007bff73')};
-  background-image: linear-gradient(
-    45deg,
-    ${({ theme }) => (theme === 'light' ? '#00bfff6f' : '#007bff73')} 25%,
-    ${({ theme }) => (theme === 'light' ? '#00bfff3f' : '#007bff3f')} 25%,
-    ${({ theme }) => (theme === 'light' ? '#00bfff3f' : '#007bff3f')} 50%,
-    ${({ theme }) => (theme === 'light' ? '#00bfff6f' : '#007bff73')} 50%,
-    ${({ theme }) => (theme === 'light' ? '#00bfff6f' : '#007bff73')} 75%,
-    ${({ theme }) => (theme === 'light' ? '#00bfff3f' : '#007bff3f')} 75%,
-    ${({ theme }) => (theme === 'light' ? '#00bfff3f' : '#007bff3f')} 100%
-  );
-  background-size: 50px 50px;
-  animation: ${({ level }) => fillAnimation(level)} 2s ease-in-out forwards, ${waterFlow} 5s linear infinite;
-  height: ${({ level }) => `${level}%`}; // Ensure level is correctly applied
-`;
-
-// Languages section at the bottom
-const LanguageSection = styled.div`
-  margin-top: 40px;
-  text-align: center;
-  h3 {
-    margin: 20px 0px;
-  }
-`;
-
-const LanguageList = styled.div`
+const CategoryIcon = styled.div`
+  color: #ffffff;
+  font-size: 1.1rem;
   display: flex;
-  justify-content: center;
-  gap: 20px;
-  @media (min-width: 320px) {
-    flex-direction: column;
+  align-items: center;
+`;
+
+const CategoryNumber = styled.span`
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.75rem;
+  color: #666;
+  letter-spacing: 1.5px;
+`;
+
+const CategoryTitle = styled.h3`
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  color: #ffffff;
+  text-transform: uppercase;
+  margin: 0;
+`;
+
+const SkillPills = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+`;
+
+const SkillPill = styled.div`
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 8px 14px;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.8rem;
+  color: #d6d6d6;
+  letter-spacing: 0.5px;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+
+  &::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    background: #ffffff;
+    opacity: 0.6;
+    border-radius: 50%;
   }
-  @media (min-width: 768px) {
-    flex-direction: row;
+
+  &:hover {
+    background: #ffffff;
+    color: #080808;
+    border-color: #ffffff;
+    transform: translateY(-1px);
+    &::before {
+      background: #080808;
+    }
   }
 `;
 
-const Language = styled.div`
-  background-color: ${({ theme }) => (theme === 'light' ? '#F5F5F5' : '#001F3F')};
-  padding: 10px 20px;
-  border-radius: 10px;
-  font-family: 'Roboto mono';
-  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+// Additional sections from CV (Qualités & Centres d'intérêt)
+const MetaSkillsContainer = styled.div`
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: 48px;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
 `;
 
-// Skill and language data from the profileData object
-const profileData = {
-    summary:
-      "Ce site reflète mon parcours en développement web, où j’ai acquis des compétences solides en conception et en développement de sites web. Grâce à une maîtrise des technologies telles que HTML, CSS, JavaScript, et divers frameworks, je m'efforce de créer des solutions efficaces et esthétiques.",
-    skills: [
-      { name: 'HTML', level: 90 },
-      { name: 'CSS', level: 99 },
-      { name: 'JavaScript', level: 80 },
-      { name: 'TypeScript', level: 60 },
-      { name: 'React Js', level: 75 },
-      { name: 'TailwindCSS', level: 70 },
-      { name: 'Bootstrap', level: 65 },
-      // { name: 'PHP', level: 60 },
-      // { name: 'Symfony', level: 55 },
-      // { name: 'Laravel', level: 50 },
-      { name: 'MySQL', level: 70 },
-      // { name: 'PostgreSQL', level: 65 },
-      { name: 'Photoshop', level: 80 },
-      { name: 'Illustrator', level: 75 },
-      { name: 'Adobe Xd', level: 75 },
-      { name: 'Figma', level: 70 },
-      { name: 'Canva', level: 65 },
-      { name: 'Git', level: 85 },
-      { name: 'GitHub', level: 80 },
-      { name: 'UML', level: 60 },
-      { name: 'MERISE', level: 55 },
-      // { name: 'Méthode Agile', level: 75 },
-      { name: 'Unity', level: 45 },
-      // { name: 'C++', level: 60 },
-      // { name: 'Java', level: 50 },
-      { name: 'Docker', level: 60 },
-    ],
-    languages: [
-      { name: 'Français'},
-      { name: 'Anglais'},
+const MetaBox = styled.div`
+  background: #0b0b0b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 30px;
 
-    ],
-  };
+  @media (max-width: 480px) {
+    padding: 20px;
+  }
+`;
+
+const MetaTitle = styled.h4`
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 18px 0;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+`;
+
+const MetaTagsList = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+`;
+
+const MetaTag = styled.span`
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 6px 14px;
+  font-family: 'Rubik', sans-serif;
+  font-size: 0.85rem;
+  color: #c4c4c4;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: #ffffff;
+    color: #ffffff;
+  }
+`;
+
+const cvSkillsCategories = [
+  {
+    number: '01 //',
+    title: 'Développement Front-End',
+    icon: <FiCode />,
+    skills: ['React.js', 'Vue.js', 'HTML5', 'CSS3', 'Tailwind CSS', 'Bootstrap', 'JavaScript (ES6+)', 'TypeScript'],
+  },
+  {
+    number: '02 //',
+    title: 'Développement Back-End',
+    icon: <FiServer />,
+    skills: ['C# / .NET', 'Node.js', 'Express.js', 'API REST', 'Clean Architecture'],
+  },
+  {
+    number: '03 //',
+    title: 'Programmation & Data',
+    icon: <FiDatabase />,
+    skills: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Power BI', 'Tableau', 'Talend', 'MySQL', 'SQL'],
+  },
+  {
+    number: '04 //',
+    title: 'UX/UI & Design Graphique',
+    icon: <FiPenTool />,
+    skills: ['Figma', 'Adobe Photoshop', 'Adobe Illustrator', 'Adobe XD', 'Canva'],
+  },
+  {
+    number: '05 //',
+    title: 'Outils & Environnements',
+    icon: <FiTool />,
+    skills: ['Git', 'GitHub', 'Visual Studio Code', 'Docker', 'Unity'],
+  },
+  {
+    number: '06 //',
+    title: 'Méthodes & Analyse',
+    icon: <FiCheck />,
+    skills: ['Agile / Scrum', 'UML', 'MERISE', 'Clean Architecture', 'Analyse des besoins', 'Tests & Optimisation'],
+  },
+];
+
+const qualitiesList = [
+  'Curiosité technique',
+  'Rigueur méthodologique',
+  'Autonomie',
+  'Esprit d’équipe & communication',
+  'Adaptabilité rapide',
+  'Capacité d’apprentissage continu',
+];
+
+const interestsList = [
+  'Développement web & UI design',
+  'Intelligence artificielle & Métaheuristiques',
+  'Design graphique & UX',
+  'Musique',
+  'Écriture',
+];
+
 const Skills = () => {
-  const { theme } = useTheme();
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '.skill-card',
+        { opacity: 0, y: 35 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          stagger: 0.12,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: 'top 75%',
+            toggleActions: 'play none none none',
+          },
+        }
+      );
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <SkillsSection theme={theme}>
-      <SkillsTitle>Compétences techniques</SkillsTitle>
-      <SkillsGrid>
-        {profileData.skills.map((skill, index) => (
-          <SkillCard key={index} theme={theme}>
-            {skill.name}
-            <WaterFill theme={theme} level={skill.level} />
-          </SkillCard>
-        ))}
-      </SkillsGrid>
+    <SkillsSectionWrapper id="skills" ref={containerRef}>
+      <Inner>
+        <SectionHeader>
+          <div>
+            <SectionTag>[ 04 // EXPERTISE TECHNIQUE ]</SectionTag>
+            <SectionHeading>COMPÉTENCES & STACK</SectionHeading>
+          </div>
+          <SectionSub>
+            FRONT-END, DATA, BACK-END & UI/UX DESIGN
+          </SectionSub>
+        </SectionHeader>
 
-      <LanguageSection>
-        <h3>Langues</h3>
-        <LanguageList>
-          {profileData.languages.map((language, index) => (
-            <Language key={index} theme={theme}>
-              {language.name} 
-            </Language>
+        <CategoriesGrid>
+          {cvSkillsCategories.map((cat, index) => (
+            <CardTilt key={index} maxRotation={2}>
+              <CategoryCard className="skill-card">
+                <CategoryHeader>
+                  <CategoryTitleWrap>
+                    <CategoryIcon>{cat.icon}</CategoryIcon>
+                    <CategoryTitle>{cat.title}</CategoryTitle>
+                  </CategoryTitleWrap>
+                  <CategoryNumber>{cat.number}</CategoryNumber>
+                </CategoryHeader>
+                <SkillPills>
+                  {cat.skills.map((skill, sIdx) => (
+                    <SkillPill key={sIdx}>{skill}</SkillPill>
+                  ))}
+                </SkillPills>
+              </CategoryCard>
+            </CardTilt>
           ))}
-        </LanguageList>
-      </LanguageSection>
-    </SkillsSection>
+        </CategoriesGrid>
+
+        <MetaSkillsContainer>
+          <MetaBox className="skill-card">
+            <MetaTitle>
+              <FiCheck />
+              <span>Qualités & Savoir-Être</span>
+            </MetaTitle>
+            <MetaTagsList>
+              {qualitiesList.map((q, idx) => (
+                <MetaTag key={idx}>{q}</MetaTag>
+              ))}
+            </MetaTagsList>
+          </MetaBox>
+
+          <MetaBox className="skill-card">
+            <MetaTitle>
+              <FiHeart />
+              <span>Centres d'intérêt</span>
+            </MetaTitle>
+            <MetaTagsList>
+              {interestsList.map((it, idx) => (
+                <MetaTag key={idx}>{it}</MetaTag>
+              ))}
+            </MetaTagsList>
+          </MetaBox>
+        </MetaSkillsContainer>
+      </Inner>
+    </SkillsSectionWrapper>
   );
 };
 

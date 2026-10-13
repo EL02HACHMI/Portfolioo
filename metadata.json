@@ -1,0 +1,8 @@
+{
+  "name": "Portfolio - Abdessamade EL HACHMI",
+  "description": "Personal developer portfolio of Abdessamade EL HACHMI showcasing projects, skills, education, and contact form.",
+  "permissions": [],
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

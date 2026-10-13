@@ -1,33 +1,51 @@
-import React from 'react'
+import React from 'react';
 import styled from 'styled-components';
-import Contact from '../pages/Contact'
-import Education from '../pages/Education'
-import Profil from '../pages/Profil'
-import Projects from '../pages/Projects'
-import Skills from '../pages/Skills'
+import Profil from '../pages/Profil';
+import Experience from '../pages/Experience';
+import Projects from '../pages/Projects';
+import Skills from '../pages/Skills';
+import Education from '../pages/Education';
+import Contact from '../pages/Contact';
+import InfiniteMarquee from './InfiniteMarquee';
 
-
-// #0A0F27  #001952  #043775  #12769E  #FCF6F3
-
-const Container = styled.div`
+const MainContainer = styled.main`
+  width: 100%;
   overflow-x: hidden;
-
-  @media (max-width: 390px) {
-    font-size: 1.2rem;
-  }
+  background-color: #080808;
+  position: relative;
 `;
 
 const Midbar = () => {
-
   return (
-    <Container>
-      <Profil/>
-      <Skills/>
-      <Education/>
-      <Projects/>
-      <Contact/>
-    </Container>
-  )
-}
+    <MainContainer>
+      <Profil />
+      <InfiniteMarquee
+        items={[
+          'REACT.JS & FRONT-END',
+          'C# / .NET CLEAN ARCHITECTURE',
+          'DATA ENGINEERING',
+          'PYTHON & ALGORITHMES',
+          'FIGMA UI/UX DESIGN',
+          'UPJV AMIENS MIAGE',
+        ]}
+      />
+      <Experience />
+      <Projects />
+      <InfiniteMarquee
+        items={[
+          'DIGITALISATION DES SOUTENANCES',
+          'ILLUMI E-COMMERCE',
+          'RUNNIN UNITY 2D',
+          'LEAGUE OF LEGENDS EXPLORER',
+          'CLEAN ARCHITECTURE',
+          'API REST & FULL-STACK',
+        ]}
+      />
+      <Skills />
+      <Education />
+      <Contact />
+    </MainContainer>
+  );
+};
 
-export default Midbar
+export default Midbar;
