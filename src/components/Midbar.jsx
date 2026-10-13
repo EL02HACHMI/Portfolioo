@@ -1,6 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import Profil from '../pages/Profil';
+import PortraitShowcase from '../pages/PortraitShowcase';
 import Experience from '../pages/Experience';
 import Projects from '../pages/Projects';
 import Skills from '../pages/Skills';
@@ -11,14 +12,14 @@ import InfiniteMarquee from './InfiniteMarquee';
 const MainContainer = styled.main`
   width: 100%;
   overflow-x: hidden;
-  background-color: #080808;
+  background-color: var(--bg-primary, #080808);
   position: relative;
 `;
 
-const Midbar = () => {
+const Midbar = ({ onOpenStudio }) => {
   return (
     <MainContainer>
-      <Profil />
+      <Profil onOpenStudio={onOpenStudio} />
       <InfiniteMarquee
         items={[
           'REACT.JS & FRONT-END',
@@ -29,6 +30,7 @@ const Midbar = () => {
           'UPJV AMIENS MIAGE',
         ]}
       />
+      <PortraitShowcase onOpenStudio={onOpenStudio} />
       <Experience />
       <Projects />
       <InfiniteMarquee

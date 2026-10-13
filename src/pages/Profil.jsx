@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import styled from 'styled-components';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -8,7 +8,10 @@ import { FiArrowDown, FiDownload, FiArrowUpRight } from 'react-icons/fi';
 import MyCV from '../images/Abdessamade EL HACHMI Cv.pdf';
 import luxeMe from '../images/luxeMe.jpg';
 import photo from '../images/photo.jpeg';
+import contact1 from '../images/contact1.jpg';
+import CartoonMe from '../images/CartoonMe.jpg';
 import { scrollToSection } from '../utils/scrollManager';
+import { usePhotos } from '../common/PhotoContext';
 import InteractiveFrontEndShowcase from '../components/InteractiveFrontEndShowcase';
 import MagneticButton from '../components/MagneticButton';
 
@@ -390,6 +393,72 @@ const SecondaryImageCaption = styled.div`
   justify-content: space-between;
 `;
 
+const GalleryThumbs = styled.div`
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+`;
+
+const GalleryThumbBtn = styled.button`
+  background: ${({ active }) => (active ? '#ffffff' : 'rgba(255, 255, 255, 0.04)')};
+  color: ${({ active }) => (active ? '#080808' : '#888888')};
+  border: 1px solid ${({ active }) => (active ? '#ffffff' : 'rgba(255, 255, 255, 0.12)')};
+  padding: 6px 10px;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: #ffffff;
+    color: ${({ active }) => (active ? '#080808' : '#ffffff')};
+  }
+`;
+
+const portraitGallery = [
+  {
+    id: 'studio',
+    label: '01 // Studio UPJV',
+    title: 'Portrait Studio & Session Travail',
+    meta: 'UPJV AMIENS • DEV',
+    slotKey: 'suit',
+    primarySrc: '/images/profile/3.png',
+    fallbackSrc: photo,
+  },
+  {
+    id: 'gouttes',
+    label: '02 // Cinématique',
+    title: 'Portrait Gouttes d’eau',
+    meta: 'CONTRASTE • HAUTE DÉFINITION',
+    slotKey: 'hero',
+    primarySrc: '/images/profile/2.jpg',
+    fallbackSrc: luxeMe,
+  },
+  {
+    id: 'voiture',
+    label: '03 // Nocturne Urbain',
+    title: 'Ambiance Nuit en Voiture',
+    meta: 'BOKEH URBAIN • FRANCE',
+    slotKey: 'car',
+    primarySrc: '/images/profile/1.jpg',
+    fallbackSrc: contact1,
+  },
+  {
+    id: 'regard',
+    label: '04 // Regard Artiste',
+    title: 'Portrait Cheveux Mouillés',
+    meta: 'ÉDITORIAL • ARTISTIQUE',
+    slotKey: 'wet',
+    primarySrc: '/images/profile/4.png',
+    fallbackSrc: CartoonMe,
+  },
+];
+
 const AboutContent = styled.div`
   display: flex;
   flex-direction: column;
@@ -486,7 +555,9 @@ const profileData = {
   languages: "Français (Langue maternelle) • Anglais (Courant) • Arabe (Bilingue)",
 };
 
-const Profil = () => {
+const Profil = ({ onOpenStudio }) => {
+  const { getPhotoSrc } = usePhotos();
+  const [activePortraitIdx, setActivePortraitIdx] = useState(0);
   const containerRef = useRef(null);
   const heroImageRef = useRef(null);
   const titleRef = useRef(null);
@@ -628,11 +699,7 @@ const Profil = () => {
             <ImageFrame>
               <HeroImage
                 ref={heroImageRef}
-                src="/images/profile/2.jpg"
-                onError={(e) => {
-                  e.currentTarget.onerror = null;
-                  e.currentTarget.src = luxeMe;
-                }}
+                src={getPhotoSrc('hero')}
                 alt="Portrait professionnel de Abdessamade EL HACHMI"
               />
               <ImageBadge>
@@ -659,18 +726,28 @@ const Profil = () => {
           <div className="about-reveal">
             <SecondaryImageFrame>
               <img
-                src="/images/profile/3.png"
-                onError={(e) => {
-                  e.currentTarget.onerror = null;
-                  e.currentTarget.src = photo;
-                }}
-                alt="Abdessamade EL HACHMI en session de travail"
+                key={portraitGallery[activePortraitIdx].id}
+                src={getPhotoSrc(portraitGallery[activePortraitIdx].slotKey)}
+                alt={portraitGallery[activePortraitIdx].title}
               />
             </SecondaryImageFrame>
             <SecondaryImageCaption>
-              <span>PORTRAIT STUDIO DÉVELOPPEUR</span>
-              <span>AMIENS / UPJV</span>
+              <span>{portraitGallery[activePortraitIdx].title}</span>
+              <span>{portraitGallery[activePortraitIdx].meta}</span>
             </SecondaryImageCaption>
+
+            <GalleryThumbs>
+              {portraitGallery.map((p, idx) => (
+                <GalleryThumbBtn
+                  key={p.id}
+                  active={activePortraitIdx === idx}
+                  onClick={() => setActivePortraitIdx(idx)}
+                  title={`Afficher ${p.title}`}
+                >
+                  {p.label}
+                </GalleryThumbBtn>
+              ))}
+            </GalleryThumbs>
           </div>
 
           <AboutContent>

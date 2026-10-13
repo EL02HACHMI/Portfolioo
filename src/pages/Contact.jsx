@@ -4,7 +4,7 @@ import emailjs from 'emailjs-com';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { FiMail, FiPhone, FiMapPin, FiSend, FiCheck, FiAlertCircle } from 'react-icons/fi';
-import Me from '../images/Me.png';
+import { usePhotos } from '../common/PhotoContext';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -311,6 +311,7 @@ const StatusMessage = styled.div`
 `;
 
 const Contact = () => {
+  const { getPhotoSrc } = usePhotos();
   const containerRef = useRef(null);
   const [formData, setFormData] = useState({
     name: '',
@@ -431,11 +432,7 @@ const Contact = () => {
 
               <PortraitCard>
                 <img
-                  src="/images/profile/4.png"
-                  onError={(e) => {
-                    e.currentTarget.onerror = null;
-                    e.currentTarget.src = Me;
-                  }}
+                  src={getPhotoSrc('wet')}
                   alt="Abdessamade avatar"
                 />
                 <p>
