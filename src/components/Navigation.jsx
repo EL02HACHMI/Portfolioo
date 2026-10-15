@@ -2,9 +2,8 @@ import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
 import { scrollToSection } from '../utils/scrollManager';
 import { useTheme } from '../common/ThemeContext';
-import CV from '../images/Abdessamade EL HACHMI Cv.pdf';
 import { HiOutlineMenuAlt4, HiX } from 'react-icons/hi';
-import { FiDownload, FiCamera, FiSun, FiMoon } from 'react-icons/fi';
+import { FiSun, FiMoon } from 'react-icons/fi';
 
 const NavContainer = styled.header`
   position: fixed;
@@ -155,7 +154,7 @@ const ThemeToggleBtn = styled.button`
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 12px;
+  padding: 8px 14px;
   background: transparent;
   color: var(--text-primary, #ffffff);
   border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.2));
@@ -171,68 +170,13 @@ const ThemeToggleBtn = styled.button`
     border-color: var(--highlight);
     background: var(--highlight);
     color: var(--inv-highlight);
-  }
-
-  @media (max-width: 480px) {
-    padding: 6px 8px;
-    span.label {
-      display: none;
-    }
-  }
-`;
-
-const StudioButton = styled.button`
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 12px;
-  background: transparent;
-  color: var(--text-primary, #ffffff);
-  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.2));
-  font-family: 'Roboto Mono', monospace;
-  font-size: 0.72rem;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  cursor: pointer;
-  border-radius: 2px;
-  transition: all 0.25s ease;
-
-  &:hover {
-    border-color: var(--highlight);
-    background: var(--highlight);
-    color: var(--inv-highlight);
-  }
-
-  @media (max-width: 640px) {
-    display: none;
-  }
-`;
-
-const CvButton = styled.a`
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 14px;
-  background: var(--highlight, #ffffff);
-  color: var(--inv-highlight, #080808);
-  font-family: 'Roboto Mono', monospace;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  text-decoration: none;
-  border-radius: 2px;
-  border: 1px solid var(--highlight, #ffffff);
-  transition: all 0.3s ease;
-
-  &:hover {
-    background: transparent;
-    color: var(--highlight, #ffffff);
   }
 
   @media (max-width: 480px) {
     padding: 6px 10px;
-    font-size: 0.68rem;
+    span.label {
+      display: none;
+    }
   }
 `;
 
@@ -321,15 +265,14 @@ const MobileFooter = styled.div`
 
 const navItems = [
   { id: '#profil', label: 'Profil', number: '01' },
-  { id: '#portraits', label: 'Portraits', number: '02' },
-  { id: '#experience', label: 'Expérience', number: '03' },
-  { id: '#projects', label: 'Projets', number: '04' },
-  { id: '#skills', label: 'Expertise', number: '05' },
-  { id: '#education', label: 'Formation', number: '06' },
-  { id: '#contact', label: 'Contact', number: '07' },
+  { id: '#experience', label: 'Expérience', number: '02' },
+  { id: '#projects', label: 'Projets', number: '03' },
+  { id: '#skills', label: 'Expertise', number: '04' },
+  { id: '#education', label: 'Formation', number: '05' },
+  { id: '#contact', label: 'Contact', number: '06' },
 ];
 
-const Navigation = ({ onOpenStudio }) => {
+const Navigation = () => {
   const { theme, toggleTheme } = useTheme();
   const [activeSection, setActiveSection] = useState('#profil');
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -345,7 +288,7 @@ const Navigation = ({ onOpenStudio }) => {
         setScrollProgress(Math.min(100, Math.max(0, currentProgress)));
       }
 
-      const sections = ['#profil', '#portraits', '#experience', '#projects', '#skills', '#education', '#contact'];
+      const sections = ['#profil', '#experience', '#projects', '#skills', '#education', '#contact'];
       for (const sectionId of sections) {
         const el = document.querySelector(sectionId);
         if (el) {
@@ -395,16 +338,6 @@ const Navigation = ({ onOpenStudio }) => {
               <span className="label">{isLight ? 'Blanc & Noir' : 'Noir & Blanc'}</span>
             </ThemeToggleBtn>
 
-            <StudioButton onClick={onOpenStudio} title="Gérer vos 4 photos de profil">
-              <FiCamera size={13} />
-              <span>Photos</span>
-            </StudioButton>
-
-            <CvButton href={CV} download="Abdessamade_EL_HACHMI_CV.pdf">
-              <FiDownload size={13} />
-              <span>CV</span>
-            </CvButton>
-
             <MobileMenuButton
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="Menu"
@@ -430,19 +363,13 @@ const Navigation = ({ onOpenStudio }) => {
         </MobileNavList>
 
         <MobileFooter>
-          <div style={{ display: 'flex', gap: '8px' }}>
-            <ThemeToggleBtn onClick={toggleTheme} style={{ flex: 1, justifyContent: 'center' }}>
-              {isLight ? <FiMoon size={13} /> : <FiSun size={13} />}
-              <span>{isLight ? 'Blanc & Noir (Inverse)' : 'Noir & Blanc'}</span>
-            </ThemeToggleBtn>
-            <StudioButton onClick={() => { setMobileOpen(false); onOpenStudio(); }} style={{ display: 'inline-flex', flex: 1, justifyContent: 'center' }}>
-              <FiCamera size={13} />
-              <span>Mes Photos</span>
-            </StudioButton>
+          <ThemeToggleBtn onClick={toggleTheme} style={{ width: '100%', justifyContent: 'center' }}>
+            {isLight ? <FiMoon size={13} /> : <FiSun size={13} />}
+            <span>{isLight ? 'Blanc & Noir (Inverse)' : 'Noir & Blanc'}</span>
+          </ThemeToggleBtn>
+          <div style={{ textAlign: 'center', marginTop: '8px' }}>
+            MASTER 2 MIAGE • AMIENS, FRANCE
           </div>
-          <CvButton href={CV} download="Abdessamade_EL_HACHMI_CV.pdf" style={{ textAlign: 'center', justifyContent: 'center' }}>
-            <FiDownload size={14} /> Télécharger Mon CV (PDF)
-          </CvButton>
         </MobileFooter>
       </MobileDrawer>
     </>

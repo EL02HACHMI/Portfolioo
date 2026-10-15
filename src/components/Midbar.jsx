@@ -1,7 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
 import Profil from '../pages/Profil';
-import PortraitShowcase from '../pages/PortraitShowcase';
 import Experience from '../pages/Experience';
 import Projects from '../pages/Projects';
 import Skills from '../pages/Skills';
@@ -16,10 +15,10 @@ const MainContainer = styled.main`
   position: relative;
 `;
 
-const Midbar = ({ onOpenStudio }) => {
+const Midbar = () => {
   return (
     <MainContainer>
-      <Profil onOpenStudio={onOpenStudio} />
+      <Profil />
       <InfiniteMarquee
         items={[
           'REACT.JS & FRONT-END',
@@ -30,7 +29,6 @@ const Midbar = ({ onOpenStudio }) => {
           'UPJV AMIENS MIAGE',
         ]}
       />
-      <PortraitShowcase onOpenStudio={onOpenStudio} />
       <Experience />
       <Projects />
       <InfiniteMarquee

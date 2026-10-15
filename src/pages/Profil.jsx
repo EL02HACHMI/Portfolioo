@@ -1,15 +1,10 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import styled from 'styled-components';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { FaLinkedin } from 'react-icons/fa';
 import { FaSquareGithub } from 'react-icons/fa6';
-import { FiArrowDown, FiDownload, FiArrowUpRight } from 'react-icons/fi';
-import MyCV from '../images/Abdessamade EL HACHMI Cv.pdf';
-import luxeMe from '../images/luxeMe.jpg';
-import photo from '../images/photo.jpeg';
-import contact1 from '../images/contact1.jpg';
-import CartoonMe from '../images/CartoonMe.jpg';
+import { FiArrowDown, FiArrowUpRight } from 'react-icons/fi';
 import { scrollToSection } from '../utils/scrollManager';
 import { usePhotos } from '../common/PhotoContext';
 import InteractiveFrontEndShowcase from '../components/InteractiveFrontEndShowcase';
@@ -186,26 +181,6 @@ const SecondaryCta = styled.button`
   &:hover {
     border-color: #ffffff;
     background: rgba(255, 255, 255, 0.05);
-  }
-`;
-
-const CvLink = styled.a`
-  background: transparent;
-  color: #a3a3a3;
-  padding: 14px 20px;
-  font-family: 'Roboto Mono', monospace;
-  font-size: 0.85rem;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  text-decoration: none;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  transition: color 0.2s;
-
-  &:hover {
-    color: #ffffff;
   }
 `;
 
@@ -393,72 +368,6 @@ const SecondaryImageCaption = styled.div`
   justify-content: space-between;
 `;
 
-const GalleryThumbs = styled.div`
-  display: flex;
-  gap: 8px;
-  margin-top: 14px;
-  flex-wrap: wrap;
-`;
-
-const GalleryThumbBtn = styled.button`
-  background: ${({ active }) => (active ? '#ffffff' : 'rgba(255, 255, 255, 0.04)')};
-  color: ${({ active }) => (active ? '#080808' : '#888888')};
-  border: 1px solid ${({ active }) => (active ? '#ffffff' : 'rgba(255, 255, 255, 0.12)')};
-  padding: 6px 10px;
-  font-family: 'Roboto Mono', monospace;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  cursor: pointer;
-  border-radius: 2px;
-  transition: all 0.2s ease;
-
-  &:hover {
-    border-color: #ffffff;
-    color: ${({ active }) => (active ? '#080808' : '#ffffff')};
-  }
-`;
-
-const portraitGallery = [
-  {
-    id: 'studio',
-    label: '01 // Studio UPJV',
-    title: 'Portrait Studio & Session Travail',
-    meta: 'UPJV AMIENS • DEV',
-    slotKey: 'suit',
-    primarySrc: '/images/profile/3.png',
-    fallbackSrc: photo,
-  },
-  {
-    id: 'gouttes',
-    label: '02 // Cinématique',
-    title: 'Portrait Gouttes d’eau',
-    meta: 'CONTRASTE • HAUTE DÉFINITION',
-    slotKey: 'hero',
-    primarySrc: '/images/profile/2.jpg',
-    fallbackSrc: luxeMe,
-  },
-  {
-    id: 'voiture',
-    label: '03 // Nocturne Urbain',
-    title: 'Ambiance Nuit en Voiture',
-    meta: 'BOKEH URBAIN • FRANCE',
-    slotKey: 'car',
-    primarySrc: '/images/profile/1.jpg',
-    fallbackSrc: contact1,
-  },
-  {
-    id: 'regard',
-    label: '04 // Regard Artiste',
-    title: 'Portrait Cheveux Mouillés',
-    meta: 'ÉDITORIAL • ARTISTIQUE',
-    slotKey: 'wet',
-    primarySrc: '/images/profile/4.png',
-    fallbackSrc: CartoonMe,
-  },
-];
-
 const AboutContent = styled.div`
   display: flex;
   flex-direction: column;
@@ -555,9 +464,8 @@ const profileData = {
   languages: "Français (Langue maternelle) • Anglais (Courant) • Arabe (Bilingue)",
 };
 
-const Profil = ({ onOpenStudio }) => {
+const Profil = () => {
   const { getPhotoSrc } = usePhotos();
-  const [activePortraitIdx, setActivePortraitIdx] = useState(0);
   const containerRef = useRef(null);
   const heroImageRef = useRef(null);
   const titleRef = useRef(null);
@@ -680,13 +588,6 @@ const Profil = ({ onOpenStudio }) => {
                   <span>Me contacter</span>
                 </SecondaryCta>
               </MagneticButton>
-
-              <MagneticButton strength={15}>
-                <CvLink href={MyCV} download="Abdessamade_EL_HACHMI_CV.pdf">
-                  <FiDownload size={14} />
-                  <span>Mon CV (PDF)</span>
-                </CvLink>
-              </MagneticButton>
             </ActionRow>
 
             <ScrollIndicator onClick={() => scrollToSection('#about')}>
@@ -726,28 +627,14 @@ const Profil = ({ onOpenStudio }) => {
           <div className="about-reveal">
             <SecondaryImageFrame>
               <img
-                key={portraitGallery[activePortraitIdx].id}
-                src={getPhotoSrc(portraitGallery[activePortraitIdx].slotKey)}
-                alt={portraitGallery[activePortraitIdx].title}
+                src={getPhotoSrc('suit')}
+                alt="Portrait professionnel de Abdessamade EL HACHMI"
               />
             </SecondaryImageFrame>
             <SecondaryImageCaption>
-              <span>{portraitGallery[activePortraitIdx].title}</span>
-              <span>{portraitGallery[activePortraitIdx].meta}</span>
+              <span>PORTRAIT STUDIO DÉVELOPPEUR</span>
+              <span>AMIENS / UPJV</span>
             </SecondaryImageCaption>
-
-            <GalleryThumbs>
-              {portraitGallery.map((p, idx) => (
-                <GalleryThumbBtn
-                  key={p.id}
-                  active={activePortraitIdx === idx}
-                  onClick={() => setActivePortraitIdx(idx)}
-                  title={`Afficher ${p.title}`}
-                >
-                  {p.label}
-                </GalleryThumbBtn>
-              ))}
-            </GalleryThumbs>
           </div>
 
           <AboutContent>

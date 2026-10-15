@@ -9,6 +9,8 @@ import RUNNIN from '../images/RUNNIN.jpg';
 import lol from '../images/lol.jpg';
 import contact1 from '../images/contact1.jpg';
 import CardTilt from '../components/CardTilt';
+import RaoulWorkSlider from '../components/RaoulWorkSlider';
+import { FiGrid, FiSliders } from 'react-icons/fi';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -16,10 +18,10 @@ if (typeof window !== 'undefined') {
 
 const ProjectsSectionWrapper = styled.section`
   position: relative;
-  background-color: #080808;
-  color: #f5f5f5;
+  background-color: var(--bg-primary, #080808);
+  color: var(--text-primary, #f5f5f5);
   padding: 120px 24px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
 
   @media (max-width: 768px) {
     padding: 80px 16px;
@@ -408,6 +410,7 @@ const projectsList = [
 
 const Projects = () => {
   const containerRef = useRef(null);
+  const [viewMode, setViewMode] = useState('slider');
   const [activeFilter, setActiveFilter] = useState('all');
 
   const filteredProjects =
@@ -416,6 +419,7 @@ const Projects = () => {
       : projectsList.filter((p) => p.filterTag === activeFilter || (activeFilter === 'frontend' && (p.filterTag === 'frontend' || p.filterTag === 'fullstack')));
 
   useEffect(() => {
+    if (viewMode !== 'grid') return;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;
 
@@ -439,36 +443,55 @@ const Projects = () => {
     }, containerRef);
 
     return () => ctx.revert();
-  }, [activeFilter]);
+  }, [activeFilter, viewMode]);
 
   return (
     <ProjectsSectionWrapper id="projects" ref={containerRef}>
       <Inner>
         <SectionHeader>
           <div>
-            <SectionTag>[ 03 // RÉALISATIONS MAJEURES ]</SectionTag>
+            <SectionTag>[ 04 // WORK & RÉALISATIONS ]</SectionTag>
             <SectionHeading>PROJETS & INGÉNIERIE</SectionHeading>
           </div>
-          <SectionSub>
-            APPLICATIONS WEB, LOGICIELS & ARCHITECTURES SI
-          </SectionSub>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <FilterButton
+              active={viewMode === 'slider'}
+              onClick={() => setViewMode('slider')}
+              title="Affichage Slider interactif façon Raoul Gaillard"
+            >
+              <FiSliders size={12} />
+              <span>Slider Raoul Gaillard</span>
+            </FilterButton>
+            <FilterButton
+              active={viewMode === 'grid'}
+              onClick={() => setViewMode('grid')}
+              title="Affichage Grille globale"
+            >
+              <FiGrid size={12} />
+              <span>Vue Grille</span>
+            </FilterButton>
+          </div>
         </SectionHeader>
 
-        {/* Filter Bar */}
-        <FilterBar>
-          <FilterButton active={activeFilter === 'all'} onClick={() => setActiveFilter('all')}>
-            Tous ({projectsList.length})
-          </FilterButton>
-          <FilterButton active={activeFilter === 'frontend'} onClick={() => setActiveFilter('frontend')}>
-            Front-End Web
-          </FilterButton>
-          <FilterButton active={activeFilter === 'fullstack'} onClick={() => setActiveFilter('fullstack')}>
-            Full-Stack & C#/.NET
-          </FilterButton>
-          <FilterButton active={activeFilter === 'game'} onClick={() => setActiveFilter('game')}>
-            Unity & Jeux Vidéo
-          </FilterButton>
-        </FilterBar>
+        {viewMode === 'slider' ? (
+          <RaoulWorkSlider onToggleGridView={() => setViewMode('grid')} />
+        ) : (
+          <>
+            {/* Filter Bar */}
+            <FilterBar>
+              <FilterButton active={activeFilter === 'all'} onClick={() => setActiveFilter('all')}>
+                Tous ({projectsList.length})
+              </FilterButton>
+              <FilterButton active={activeFilter === 'frontend'} onClick={() => setActiveFilter('frontend')}>
+                Front-End Web
+              </FilterButton>
+              <FilterButton active={activeFilter === 'fullstack'} onClick={() => setActiveFilter('fullstack')}>
+                Full-Stack & C#/.NET
+              </FilterButton>
+              <FilterButton active={activeFilter === 'game'} onClick={() => setActiveFilter('game')}>
+                Unity & Jeux Vidéo
+              </FilterButton>
+            </FilterBar>
 
         <ProjectsGrid>
           {filteredProjects.map((project) => (
@@ -531,6 +554,8 @@ const Projects = () => {
           </CardTilt>
         ))}
         </ProjectsGrid>
+        </>
+        )}
       </Inner>
     </ProjectsSectionWrapper>
   );

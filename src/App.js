@@ -8,7 +8,6 @@ import Midbar from './components/Midbar';
 import Footer from './components/Footer';
 import CustomCursor from './components/CustomCursor';
 import FilmGrain from './components/FilmGrain';
-import PhotoStudioModal from './components/PhotoStudioModal';
 import { initSmoothScroll } from './utils/scrollManager';
 
 const GlobalStyle = createGlobalStyle`
@@ -126,8 +125,6 @@ const GlobalStyle = createGlobalStyle`
 `;
 
 function AppContent() {
-  const [isStudioOpen, setIsStudioOpen] = useState(false);
-
   useEffect(() => {
     const cleanup = initSmoothScroll();
     return () => {
@@ -140,10 +137,9 @@ function AppContent() {
       <GlobalStyle />
       <FilmGrain />
       <CustomCursor />
-      <Navigation onOpenStudio={() => setIsStudioOpen(true)} />
-      <Midbar onOpenStudio={() => setIsStudioOpen(true)} />
+      <Navigation />
+      <Midbar />
       <Footer />
-      <PhotoStudioModal isOpen={isStudioOpen} onClose={() => setIsStudioOpen(false)} />
     </Router>
   );
 }
