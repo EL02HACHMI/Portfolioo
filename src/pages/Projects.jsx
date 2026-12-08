@@ -8,6 +8,8 @@ import Illumi from '../images/Illumi.jpg';
 import RUNNIN from '../images/RUNNIN.jpg';
 import lol from '../images/lol.jpg';
 import contact1 from '../images/contact1.jpg';
+import rag from '../images/rag.svg';
+import agentflow from '../images/agentflow.svg';
 import CardTilt from '../components/CardTilt';
 import RaoulWorkSlider from '../components/RaoulWorkSlider';
 import { FiGrid, FiSliders } from 'react-icons/fi';
@@ -336,8 +338,45 @@ const BadgeSpec = styled.span`
 
 const projectsList = [
   {
-    id: 'soutenances',
+    id: 'rag-assistant',
     index: '01',
+    category: 'IA / RAG · Full-Stack',
+    filterTag: 'fullstack',
+    title: 'Assistant de support intelligent (RAG)',
+    isFlagship: true,
+    description:
+      'Assistant conversationnel capable de répondre aux questions des clients à partir de la documentation technique, grâce à une architecture RAG complète (embeddings, récupération et génération).',
+    highlights: [
+      'Architecture RAG : embeddings, récupération vectorielle et génération à partir de la documentation.',
+      'Interface React.js et API Node.js exposant l’assistant.',
+      'Évaluation de la qualité des réponses et optimisation continue des prompts.',
+      'Déploiement de la solution et suivi des usages.',
+    ],
+    techs: ['React.js', 'Node.js', 'LangChain', 'API OpenAI', 'PostgreSQL (pgvector)', 'Embeddings'],
+    githubLink: 'https://github.com/EL02HACHMI',
+    img: rag,
+  },
+  {
+    id: 'agentflow',
+    index: '02',
+    category: 'IA / Agents · Orchestration',
+    filterTag: 'fullstack',
+    title: 'AgentFlow — Orchestration d’agents IA',
+    description:
+      'Plateforme d’orchestration multi-agents pour la production de contenu : recherche, rédaction et relecture pilotées par des agents coordonnés.',
+    highlights: [
+      'Pipeline multi-agents (recherche, rédaction, relecture) orchestré avec LangGraph.',
+      'Garde-fous contre les injections de prompt et vérification automatique des sorties.',
+      'Interface Next.js de pilotage et de monitoring des agents.',
+      'Conteneurisation Docker et rédaction des tests.',
+    ],
+    techs: ['Next.js', 'TypeScript', 'LangGraph / CrewAI', 'Modèles LLM', 'Docker'],
+    githubLink: 'https://github.com/EL02HACHMI',
+    img: agentflow,
+  },
+  {
+    id: 'soutenances',
+    index: '03',
     category: 'Full-Stack / Clean Architecture',
     filterTag: 'fullstack',
     title: 'Digitalisation des soutenances',

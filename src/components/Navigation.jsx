@@ -317,7 +317,7 @@ const Navigation = () => {
         <NavInner>
           <Brand onClick={() => handleNavClick('#profil')}>
             <BrandName>A. EL HACHMI</BrandName>
-            <StatusDot>M2 MIAGE • DISPONIBLE</StatusDot>
+            <StatusDot>M2 INFORMATIQUE • DISPONIBLE</StatusDot>
           </Brand>
 
           <NavLinks>
@@ -368,7 +368,7 @@ const Navigation = () => {
             <span>{isLight ? 'Blanc & Noir (Inverse)' : 'Noir & Blanc'}</span>
           </ThemeToggleBtn>
           <div style={{ textAlign: 'center', marginTop: '8px' }}>
-            MASTER 2 MIAGE • AMIENS, FRANCE
+            MASTER 2 INFORMATIQUE • AMIENS, FRANCE
           </div>
         </MobileFooter>
       </MobileDrawer>

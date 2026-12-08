@@ -248,14 +248,14 @@ const MoroccoFlag = () => (
 
 const cvEducationData = [
   {
-    degree: 'Master 2 MIAGE – Parcours Data Engineering',
+    degree: 'Master 2 Informatique – Parcours MIAGE',
     institution: 'Université de Picardie Jules Verne, Amiens',
-    year: '2025 – 2026',
+    year: '2025 – en cours',
     status: 'Diplôme en cours',
     flag: <FranceFlag />,
     description:
-      'Spécialisation de haut niveau en ingénierie des données et systèmes d’information : architectures distribuées, Data pipelines (Talend, Python/Pandas), Business Intelligence (Power BI, Tableau), algorithmique avancée et management de projets agiles.',
-    modules: ['Data Engineering & Pipelines', 'Génie Logiciel Avancé', 'Business Intelligence', 'Machine Learning & Optimisation'],
+      'Spécialisation en ingénierie logicielle et systèmes d’information, avec une orientation marquée vers le développement web et l’intelligence artificielle appliquée : intégration d’API LLM, agents IA, RAG, architectures propres et méthodes agiles.',
+    modules: ['Développement Web & Full-Stack', 'Intelligence artificielle appliquée (agents, RAG)', 'Génie Logiciel Avancé', 'Clean Architecture & API', 'Conduite de projet Agile'],
   },
   {
     degree: 'Master 1 MIAGE (Méthodes Informatiques Appliquées à la Gestion)',

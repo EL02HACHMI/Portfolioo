@@ -23,20 +23,21 @@ const Midbar = () => {
         items={[
           'REACT.JS & FRONT-END',
           'C# / .NET CLEAN ARCHITECTURE',
-          'DATA ENGINEERING',
+          'INTELLIGENCE ARTIFICIELLE & AGENTS',
           'PYTHON & ALGORITHMES',
           'FIGMA UI/UX DESIGN',
-          'UPJV AMIENS MIAGE',
+          'UPJV AMIENS MASTER 2 INFORMATIQUE',
         ]}
       />
       <Experience />
       <Projects />
       <InfiniteMarquee
         items={[
+          'ASSISTANT RAG (IA / RAG)',
+          'AGENTFLOW ORCHESTRATION D\'AGENTS',
           'DIGITALISATION DES SOUTENANCES',
           'ILLUMI E-COMMERCE',
           'RUNNIN UNITY 2D',
-          'LEAGUE OF LEGENDS EXPLORER',
           'CLEAN ARCHITECTURE',
           'API REST & FULL-STACK',
         ]}

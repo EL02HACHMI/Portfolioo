@@ -458,9 +458,9 @@ const SocialLink = styled.a`
 
 const profileData = {
   summary:
-    "Étudiant en Master 2 Data Engineering (MIAGE UPJV), avec des compétences solides en développement web Front-End & Full Stack, conception UX/UI avec Figma, programmation et optimisation algorithmique. Expérience concrète dans la création d'interfaces web réactives, le développement d'applications à haute performance, l'analyse des besoins et la manipulation de données.",
-  education: "Master 2 MIAGE – Data Engineering (2025-2026)",
-  status: "Recherche de Stage / Alternance / Opportunités",
+    "Étudiant en Master 2 Informatique (MIAGE UPJV), développeur web full stack passionné par la création d'applications modernes intégrant l'intelligence artificielle. Compétences solides en développement web Front-End & Full Stack (React, TypeScript, Node.js), conception UX/UI avec Figma, et spécialisation croissante en IA appliquée : agents LLM, RAG, intégration d'API (OpenAI, Anthropic), LangGraph et MCP.",
+  education: "Master 2 Informatique – parcours MIAGE (2025 – en cours)",
+  status: "Recherche de stage Développeur IA – 6 mois (début flexible)",
   languages: "Français (Langue maternelle) • Anglais (Courant) • Arabe (Bilingue)",
 };
 
@@ -571,8 +571,9 @@ const Profil = () => {
             </div>
 
             <Subtitle ref={subtitleRef}>
-              Étudiant en Master 2 MIAGE (Data Engineering). Spécialisé en développement web Front-End,
-              analyse de données, conception d'applications robustes et design d'interfaces UI/UX sous Figma.
+              Étudiant en Master 2 Informatique. Développeur web full stack et
+              passionné par l'intelligence artificielle appliquée : agents LLM,
+              RAG, intégration d'API et interfaces modernes.
             </Subtitle>
 
             <ActionRow ref={ctaRef}>
@@ -604,7 +605,7 @@ const Profil = () => {
                 alt="Portrait professionnel de Abdessamade EL HACHMI"
               />
               <ImageBadge>
-                A. EL HACHMI • 2024-2025
+                A. EL HACHMI • M2 INFORMATIQUE & IA
               </ImageBadge>
             </ImageFrame>
           </HeroImageWrapper>
@@ -619,7 +620,7 @@ const Profil = () => {
             <SectionHeading>DÉMARCHE & CONVICTIONS</SectionHeading>
           </div>
           <SectionSub>
-            MIAGE • MÉTHODES INFORMATIQUES APPLIQUÉES À LA GESTION
+            MASTER 2 INFORMATIQUE • DÉVELOPPEMENT & IA
           </SectionSub>
         </SectionHeader>
 
@@ -663,7 +664,7 @@ const Profil = () => {
               </StatItem>
               <StatItem>
                 <StatLabel>Spécialisation</StatLabel>
-                <StatValue>Web Front & Full-Stack</StatValue>
+                <StatValue>Développement Web & IA</StatValue>
               </StatItem>
             </StatsGrid>
 

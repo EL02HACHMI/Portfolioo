@@ -114,7 +114,7 @@ const Footer = () => {
         <TopRow>
           <BrandBlock>
             <BrandTitle>ABDESSAMADE EL HACHMI</BrandTitle>
-            <BrandSubtitle>Master 2 MIAGE • Concepteur & Développeur Web</BrandSubtitle>
+            <BrandSubtitle>Master 2 Informatique • Développeur Web & IA</BrandSubtitle>
           </BrandBlock>
 
           <BackToTopButton onClick={() => scrollToSection('#profil')}>

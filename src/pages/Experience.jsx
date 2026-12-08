@@ -255,9 +255,9 @@ const experiences = [
       'Conception et développement en Python d’un algorithme d’optimisation multi-objectif complexe.',
       'Implémentation de métaheuristiques hybrides avancées : Knapsack, Grey Wolf Optimizer (GWO) et recherche locale 2-opt.',
       'Mesures de complexité, analyse des performances et mise en place de batteries de tests automatisés pour l’optimisation des résultats.',
-      'Application de méthodes d’intelligence computationnelle à des problématiques concrètes de traitement de données (Data).',
+      'Application de techniques d’intelligence artificielle à l’optimisation de problèmes complexes.',
     ],
-    technologies: ['Python', 'Optimisation', 'Métaheuristiques (GWO, 2-opt)', 'Analyse de performances', 'Data Science'],
+    technologies: ['Python', 'Optimisation', 'Métaheuristiques (GWO, 2-opt)', 'Analyse de performances', 'Intelligence artificielle'],
     icon: <FaPython />,
   },
 ];
@@ -300,7 +300,7 @@ const Experience = () => {
             <SectionHeading>EXPÉRIENCES EN ENTREPRISE</SectionHeading>
           </div>
           <SectionSub>
-            FRONT-END, UI/UX & INGÉNIERIE ALGORITHMIQUE
+            FRONT-END, UI/UX & INTELLIGENCE ARTIFICIELLE
           </SectionSub>
         </SectionHeader>
 

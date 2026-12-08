@@ -399,13 +399,13 @@ const Contact = () => {
         <ContactGrid>
           <ContactInfoColumn className="contact-fade">
             <DirectCards>
-              <DirectCard href="mailto:abdeelhachmi0@gmail.com">
+              <DirectCard href="mailto:abdessamadeelhachmi@gmail.com">
                 <CardIcon>
                   <FiMail />
                 </CardIcon>
                 <CardDetails>
                   <CardLabel>Courriel direct (CV)</CardLabel>
-                  <CardValue>abdeelhachmi0@gmail.com</CardValue>
+                  <CardValue>abdessamadeelhachmi@gmail.com</CardValue>
                 </CardDetails>
               </DirectCard>
 
@@ -436,7 +436,7 @@ const Contact = () => {
                   alt="Abdessamade avatar"
                 />
                 <p>
-                "Actuellement en quête de nouveaux défis professionnels. Disponible pour échanger sur vos projets ou une collaboration en entreprise."
+                "Disponible pour un stage de développeur (6 mois), début flexible. Prêt à échanger sur vos projets ou une collaboration en entreprise."
               </p>
             </PortraitCard>
           </ContactInfoColumn>

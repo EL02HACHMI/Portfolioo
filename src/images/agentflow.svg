@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#161616"/>
+  <!-- Central agent -->
+  <circle cx="400" cy="250" r="60" fill="#232323" stroke="#ffffff" stroke-width="3"/>
+  <text x="400" y="245" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="18" letter-spacing="2">AGENT</text>
+  <text x="400" y="270" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="18" letter-spacing="2">FLOW</text>
+  <!-- Nodes -->
+  <circle cx="140" cy="130" r="40" fill="#1c1c1c" stroke="#ffffff" stroke-width="2"/>
+  <text x="140" y="136" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="14">SRCH</text>
+  <circle cx="660" cy="130" r="40" fill="#1c1c1c" stroke="#ffffff" stroke-width="2"/>
+  <text x="660" y="136" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="14">RÉD</text>
+  <circle cx="140" cy="370" r="40" fill="#1c1c1c" stroke="#ffffff" stroke-width="2"/>
+  <text x="140" y="376" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="14">RELU</text>
+  <circle cx="660" cy="370" r="40" fill="#1c1c1c" stroke="#ffffff" stroke-width="2"/>
+  <text x="660" y="376" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="14">SORT</text>
+  <!-- Edges -->
+  <line x1="180" y1="140" x2="340" y2="220" stroke="#ffffff" stroke-width="3" stroke-dasharray="8 6"/>
+  <polygon points="345,223 325,218 330,232" fill="#ffffff"/>
+  <line x1="460" y1="220" x2="620" y2="140" stroke="#ffffff" stroke-width="3" stroke-dasharray="8 6"/>
+  <polygon points="625,137 609,140 620,150" fill="#ffffff"/>
+  <line x1="340" y1="280" x2="180" y2="355" stroke="#ffffff" stroke-width="3" stroke-dasharray="8 6"/>
+  <polygon points="175,358 195,353 190,345" fill="#ffffff"/>
+  <line x1="620" y1="355" x2="460" y2="280" stroke="#ffffff" stroke-width="3" stroke-dasharray="8 6"/>
+  <polygon points="455,277 471,282 468,294" fill="#ffffff"/>
+  <line x1="180" y1="345" x2="620" y2="345" stroke="#ffffff" stroke-width="3" stroke-dasharray="8 6"/>
+  <polygon points="625,345 610,337 610,353" fill="#ffffff"/>
+  <text x="400" y="455" fill="#ffffff" font-family="monospace" font-size="22" letter-spacing="4">ORCHESTRATION D'AGENTS</text>
+</svg>

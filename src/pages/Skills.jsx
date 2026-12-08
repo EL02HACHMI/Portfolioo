@@ -241,31 +241,31 @@ const cvSkillsCategories = [
     number: '01 //',
     title: 'Développement Front-End',
     icon: <FiCode />,
-    skills: ['React.js', 'Vue.js', 'HTML5', 'CSS3', 'Tailwind CSS', 'Bootstrap', 'JavaScript (ES6+)', 'TypeScript'],
+    skills: ['React.js', 'TypeScript', 'HTML5', 'CSS3', 'TailwindCSS', 'Bootstrap v5', 'JavaScript (ES6+)'],
   },
   {
     number: '02 //',
     title: 'Développement Back-End',
     icon: <FiServer />,
-    skills: ['C# / .NET', 'Node.js', 'Express.js', 'API REST', 'Clean Architecture'],
+    skills: ['Node.js', 'API REST', 'PostgreSQL', 'MySQL', 'C# / .NET', 'Clean Architecture'],
   },
   {
     number: '03 //',
-    title: 'Programmation & Data',
+    title: 'IA & Agents',
     icon: <FiDatabase />,
-    skills: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Power BI', 'Tableau', 'Talend', 'MySQL', 'SQL'],
+    skills: ['Intégration API LLM (OpenAI, Anthropic)', 'Agents IA', 'RAG & bases vectorielles', 'LangChain / LangGraph', 'Model Context Protocol (MCP)', 'Prompt engineering & évaluation', 'Sécurité & garde-fous des prompts'],
   },
   {
     number: '04 //',
     title: 'UX/UI & Design Graphique',
     icon: <FiPenTool />,
-    skills: ['Figma', 'Adobe Photoshop', 'Adobe Illustrator', 'Adobe XD', 'Canva'],
+    skills: ['Figma', 'Adobe Photoshop', 'Adobe Illustrator', 'Canva'],
   },
   {
     number: '05 //',
     title: 'Outils & Environnements',
     icon: <FiTool />,
-    skills: ['Git', 'GitHub', 'Visual Studio Code', 'Docker', 'Unity'],
+    skills: ['Git', 'GitHub', 'Docker', 'Visual Studio Code'],
   },
   {
     number: '06 //',
@@ -276,12 +276,12 @@ const cvSkillsCategories = [
 ];
 
 const qualitiesList = [
-  'Curiosité technique',
-  'Rigueur méthodologique',
-  'Autonomie',
-  'Esprit d’équipe & communication',
-  'Adaptabilité rapide',
-  'Capacité d’apprentissage continu',
+  'Curieux & apprentissage continu',
+  'Rigueur & attention aux détails',
+  'Autonomie & initiative',
+  'Esprit d’équipe',
+  'Communication & relationnel',
+  'Analyse & résolution de problèmes',
 ];
 
 const interestsList = [
@@ -330,7 +330,7 @@ const Skills = () => {
             <SectionHeading>COMPÉTENCES & STACK</SectionHeading>
           </div>
           <SectionSub>
-            FRONT-END, DATA, BACK-END & UI/UX DESIGN
+            FRONT-END, BACK-END, IA & UI/UX DESIGN
           </SectionSub>
         </SectionHeader>
 
